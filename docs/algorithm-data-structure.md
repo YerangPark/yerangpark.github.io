@@ -45,3 +45,42 @@
 
 - **스택 (LIFO)**: 함수 콜 스택, 되돌리기(Undo), 괄호 짝 검사, DFS
 - **큐 (FIFO)**: 작업 대기열, 이벤트 루프의 태스크 큐, BFS
+
+#### 스택을 활용하여 브라우저의 뒤로가기/앞으로가기 기능을 구현하는 방법을 설명해주세요 {#fe-146 .q}
+
+스택 두 개를 사용하면 됩니다. 지나온 페이지를 담는 **뒤로가기 스택**과, 뒤로 가면서 빠져나온 페이지를 담는 **앞으로가기 스택**을 두고 현재 페이지는 별도 변수로 관리합니다.
+
+- **새 페이지 이동**: 현재 페이지를 뒤로가기 스택에 push하고, 새 페이지를 현재 페이지로 바꿉니다. 이때 새로운 경로가 생겼으므로 **앞으로가기 스택은 비웁니다**.
+- **뒤로가기**: 현재 페이지를 앞으로가기 스택에 push하고, 뒤로가기 스택에서 pop한 페이지를 현재 페이지로 만듭니다.
+- **앞으로가기**: 반대로 현재 페이지를 뒤로가기 스택에 push하고, 앞으로가기 스택에서 pop한 페이지로 이동합니다.
+
+가장 최근에 방문한 페이지부터 되돌아가는 동작이 스택의 **LIFO** 특성과 그대로 맞고, 모든 동작이 O(1)입니다.
+
+```js
+class BrowserHistory {
+  constructor(home) {
+    this.current = home;
+    this.back = [];
+    this.forward = [];
+  }
+  visit(url) {
+    this.back.push(this.current);
+    this.current = url;
+    this.forward = [];
+  }
+  goBack() {
+    if (!this.back.length) return this.current;
+    this.forward.push(this.current);
+    return (this.current = this.back.pop());
+  }
+  goForward() {
+    if (!this.forward.length) return this.current;
+    this.back.push(this.current);
+    return (this.current = this.forward.pop());
+  }
+}
+```
+
+##### 추가 학습 자료
+
+- [[노마드코더] 개발자라면 무조건 알아야하는 자료구조!](https://www.youtube.com/watch?v=Nk_dGScimz8)

@@ -1,95 +1,68 @@
-<div align="center">
+# Rang Dev
 
-  # Chirpy Jekyll Theme
+https://yerangpark.github.io
 
-  A minimal, responsive and feature-rich Jekyll theme for technical writing.
+주제별 **면접 질문**과 **공부 노트**, 그리고 **블로그**를 한곳에 모은 VitePress 사이트입니다.
+예전 Jekyll(Chirpy) 블로그는 `legacy-jekyll` 브랜치에 그대로 남아 있습니다.
 
-  [![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy?color=brightgreen)][gem]&nbsp;
-  [![CI](https://github.com/cotes2020/jekyll-theme-chirpy/actions/workflows/ci.yml/badge.svg?branch=master&event=push)][ci]&nbsp;
-  [![Codacy Badge](https://app.codacy.com/project/badge/Grade/4e556876a3c54d5e8f2d2857c4f43894)][codacy]&nbsp;
-  [![GitHub license](https://img.shields.io/github/license/cotes2020/jekyll-theme-chirpy.svg)][license]&nbsp;
-  [![996.icu](https://img.shields.io/badge/link-996.icu-%23FF4D5B.svg)](https://996.icu)
+## 로컬에서 실행
 
-  [**Live Demo →**][demo]
+```bash
+pnpm install   # Node 20 이상
+pnpm dev       # localhost:5173
+pnpm build     # docs/.vitepress/dist 에 정적 사이트 생성
+pnpm preview   # 빌드 결과 미리보기
+```
 
-  [![Devices Mockup](https://chirpy-img.netlify.app/commons/devices-mockup.png)][demo]
+## 폴더 구조
 
-</div>
+```
+docs/
+├─ index.md                     # 홈 (히어로 + 탭 카드)
+├─ blog.md                      # Blog 탭: 개발 환경·도구, 회고
+├─ javascript.md react.md       # 탭 하나 = 파일 하나
+├─ html-css.md cs.md
+├─ algorithm.md data-structure.md
+├─ questions.md                 # 전체 면접 질문 목록
+├─ trash.md                     # 휴지통: deprecated 된 내용 보관 (검색 제외)
+├─ public/                      # 이미지(assets/img), 예전 주소 넘김 페이지 등 그대로 복사되는 파일
+└─ .vitepress/
+   ├─ config.mts                # 사이트 이름, 상단 메뉴, 검색 설정
+   ├─ sidebar.ts                # 탭 페이지의 제목으로 왼쪽 사이드바 자동 생성
+   └─ theme/                    # 색상, 홈 화면 컴포넌트
+```
 
-## Features
+## 쓰는 법
 
-<details>
-  <summary>
-    <i>Click to view features</i>
-  </summary>
-  <p>
+탭마다 파일이 **하나**(`docs/<탭>.md`)이고, 제목 단계로 구조를 잡습니다.
 
-  - Dark / Light Theme Mode
-  - Localized UI language
-  - Pinned Posts on Home Page
-  - Hierarchical Categories
-  - Trending Tags
-  - Table of Contents
-  - Last Modified Date
-  - Syntax Highlighting
-  - Mathematical Expressions
-  - Mermaid Diagrams & Flowcharts
-  - Dark / Light Mode Images
-  - Embed Videos
-  - Disqus / Utterances / Giscus Comments
-  - Built-in Search
-  - Atom Feeds
-  - PWA
-  - Google Analytics
-  - SEO & Performance Optimization
+| 제목 | 역할 | 보이는 곳 |
+| --- | --- | --- |
+| `## 면접 질문` · `## 공부 노트` | 큰 묶음 | 왼쪽 사이드바 (접고 펼 수 있음) |
+| `### TypeScript 노트` | 묶음 안 항목 (질문 주제, 노트 하나) | 왼쪽 사이드바 |
+| `#### 타입 단언` | 노트의 단락, 면접 질문 하나 | 오른쪽 목차 |
 
-  </p>
-</details>
+왼쪽 사이드바와 페이지 맨 위 목차는 제목에서 자동으로 만들어지니 따로 설정할 필요가 없습니다.
+왼쪽 메뉴에서 빼고 싶은 `##`·`###` 제목은 끝에 `{.no-menu}`를 붙이세요 (예: `### 옛날 정리 {.no-menu}`). 본문과 오른쪽 목차에는 그대로 나오고, `##`에 붙이면 그 아래 `###`까지 함께 빠집니다.
 
-## Documentation
+면접 질문 제목 끝에 `{.q}`를 붙이면 제목 앞에 `Q` 배지가 붙습니다 (예: `#### 클로저를 설명해 주세요. {.q}`, id와 함께 쓰면 `{#closure .q}`).
 
-To explore usage, development, and upgrade guide of the project, please refer to the [**Wiki**][wiki].
+제목의 주소는 제목 글자로 자동으로 정해집니다 (`#### 타입 단언` → `/javascript#타입-단언`).
+**다른 곳에서 링크를 걸 제목에만** 끝에 `{#짧은-영어}`를 붙이세요 (예: `#### 타입 단언 {#ts-type-assertion}`). 이렇게 붙인 주소는 제목 글자를 바꿔도 그대로라서 링크가 끊기지 않습니다. 한 페이지 안에서 겹치면 안 되고, 특히 페이지 이름과 같은 주소(`javascript.md`의 `{#javascript}`)는 맨 위 `# JavaScript`와 겹쳐 빌드가 멈춥니다.
 
-## Contributing
+새로 배운 게 있으면 해당 노트(`###`) 맨 아래에 단락을 덧붙입니다.
 
-Contributions (Issues/PRs/Discussions) are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated. For details, see the "[Contributing Guidelines][contribute-guide]".
+```md
+---
 
-## Credits
+#### 새로 배운 것 제목
 
-This theme is mainly built with [Jekyll][jekyllrb] ecosystem,
-[Bootstrap][bootstrap], [Font Awesome][icons] and some other [wonderful tools][lib].
-The avatar and favicon design come from [Clipart Max][image].
+본문 …
+```
 
-Many thanks to the [contributors][contributors] who participated in the development
-and to the folks who reported bugs or shared ideas.
+새 노트는 `## 공부 노트` 아래에 `### 노트 이름`을 추가하면 됩니다. 복사해서 쓸 단락 형식은 `templates/section-template.md`에 있습니다 (사이트에는 올라가지 않아요).
 
-Last but not least, thanks to [JetBrains][jetbrains] for providing the _Open Source License_.
+## 배포
 
-## Sponsoring
-
-If you'd like to sponsor this project, the following options are available.
-
-[![Ko-fi](https://img.shields.io/badge/Support_Me_on_Ko--fi-ff5e5b?logo=ko-fi&logoColor=white)][ko-fi]&nbsp;
-[![Wechat Pay](https://img.shields.io/badge/Tip_Me_on_WeChat-brightgreen?logo=wechat&logoColor=white)][donation]&nbsp;
-[![Alipay](https://img.shields.io/badge/Tip_Me_on_Alipay-blue?logo=alipay&logoColor=white)][donation]
-
-## License
-
-This work is published under [MIT License][license].
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[ci]: https://github.com/cotes2020/jekyll-theme-chirpy/actions/workflows/ci.yml?query=event%3Apush+branch%3Amaster
-[codacy]: https://app.codacy.com/gh/cotes2020/jekyll-theme-chirpy/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade
-[license]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/LICENSE
-[jekyllrb]: https://jekyllrb.com/
-[bootstrap]: https://getbootstrap.com/
-[icons]: https://fontawesome.com/
-[image]: https://www.clipartmax.com/middle/m2i8b1m2K9Z5m2K9_ant-clipart-childrens-ant-cute/
-[demo]: https://cotes2020.github.io/chirpy-demo/
-[wiki]: https://github.com/cotes2020/jekyll-theme-chirpy/wiki
-[contribute-guide]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/docs/CONTRIBUTING.md
-[contributors]: https://github.com/cotes2020/jekyll-theme-chirpy/graphs/contributors
-[lib]: https://github.com/cotes2020/chirpy-static-assets
-[jetbrains]: https://www.jetbrains.com/?from=jekyll-theme-chirpy
-[ko-fi]: https://ko-fi.com/coteschung/
-[donation]: https://sponsor.cotes.page/
+`main`에 push 하면 GitHub Actions(`.github/workflows/deploy.yml`)가 빌드해서 GitHub Pages에 올립니다.
+처음 한 번은 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 바꿔야 합니다.

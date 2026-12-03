@@ -25,16 +25,20 @@
   --vp-home-hero-image-background-image: linear-gradient(-45deg, #3c877240 50%, #7cc6a840 50%);
 }
 
-/* 글꼴: Pretendard (불러오기는 config.mts head). 못 받으면 운영체제 글꼴로 */
+/* 글꼴
+   - 사이트 전체(메뉴·제목·라벨·홈): 모나12 (픽셀)
+   - 글 본문: 움돋18 (픽셀, 18px 전용으로 그린 글꼴이라 18px 에서 어느 화면에서나 또렷)
+   - 코드: Intel One Mono (영문). 코드 속 한글은 모나12로
+   불러오기는 아래 '에디토리얼 룩' 구역. 못 받으면 운영체제 글꼴로 */
 :root {
-  --vp-font-family-base: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
-    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+  --vp-font-family-base: 'Mona12', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', sans-serif;
+  --font-body: 'Umdot15', var(--vp-font-family-base);
+  --vp-font-family-mono: 'Intel One Mono', 'Mona12', ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
 
 /* 한글 본문 가독성: 단어 중간에서 줄이 바뀌지 않게 */
-.vp-doc,
-.VPHero,
-.VPFeatures {
+.vp-doc {
   word-break: keep-all;
 }
 .vp-doc p,
@@ -83,6 +87,8 @@
   .vp-doc .page-toc + .table-of-contents + h2 {
     margin-top: 0;
     border-top: none;
+    background-image: none;
+    padding-top: 0;
   }
 }
 
@@ -101,32 +107,6 @@
   font-size: 0.8em;
   font-weight: 700;
   vertical-align: 0.1em;
-}
-
-/* 홈 오른쪽 그림: 화면 절반을 차지하지 않게 조금 작게 */
-.VPHero .image-src {
-  max-width: 160px;
-  max-height: 160px;
-}
-@media (min-width: 640px) {
-  .VPHero .image-src {
-    max-width: 200px;
-    max-height: 200px;
-  }
-}
-@media (min-width: 960px) {
-  .VPHero .image-src {
-    max-width: 240px;
-    max-height: 240px;
-  }
-}
-
-/* 홈 큰 제목 아래 문장: 넓은 화면에서 한 줄에 들어가게 조금 작게 */
-@media (min-width: 960px) {
-  .VPHero.has-image .text {
-    font-size: 48px;
-    line-height: 60px;
-  }
 }
 
 /* ── 푸터 (components/SiteFooter.vue) ───────────────────────────
@@ -195,4 +175,210 @@
 }
 .dark ::selection {
   background-color: #fcd34d;
+}
+
+/* ════════════════════════════════════════════════════════════
+   에디토리얼 룩 (makingsoftware.com 참고)
+   - 종이 같은 미색 배경, 둥근 모서리·그림자 없이 얇은 선으로 구분
+   - 제목·라벨·홈 화면은 모나12, 글 본문은 움돋18, 코드는 Intel One Mono
+   - 강조색은 초록 하나만
+   ════════════════════════════════════════════════════════════ */
+
+/* 픽셀 글꼴: 모나12 (Monad ABXY, SIL Open Font License 1.1 — 무료, 상업적 사용 가능)
+   https://monadabxy.com/fonts/mona/  ·  원본 저장소의 한글·영문 전용판(Mona12TextKR, 약 800KB)을
+   jsDelivr 에서 커밋을 고정해 불러옵니다. (눈누 링크의 전체판은 일본어·한자까지 들어 있어 1.25MB)
+   12px 격자로 그린 글꼴이라 12의 배수(12·24·36·48px)에서 또렷하고,
+   레티나(2배) 화면에서는 6의 배수(18px 등)도 또렷합니다. */
+@font-face {
+  font-family: 'Mona12';
+  src: url('https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@07029e3c1f4e3491b0ed707b27953d1ace78d9b2/web/Mona12TextKR.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+/* 굵은 글씨(**강조**, 제목)용. 없으면 브라우저가 억지로 두껍게 그려 픽셀이 뭉개집니다 */
+@font-face {
+  font-family: 'Mona12';
+  src: url('https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@07029e3c1f4e3491b0ed707b27953d1ace78d9b2/web/Mona12TextKR-Bold.woff2')
+    format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+/* 글 본문: 움돋15 (Monad ABXY, SIL OFL 1.1) https://monadabxy.com/fonts/umdot/ */
+@font-face {
+  font-family: 'Umdot15';
+  src: url('https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@16b4f5b8223ea32b529678b7e2e459c1bd36d2fa/woff2/Umdot15.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Umdot15';
+  src: url('https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@16b4f5b8223ea32b529678b7e2e459c1bd36d2fa/woff2/Umdot15-Bold.woff2')
+    format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+/* 코드: Intel One Mono (Intel, SIL OFL 1.1) https://github.com/intel/intel-one-mono */
+@font-face {
+  font-family: 'Intel One Mono';
+  src: url('https://cdn.jsdelivr.net/gh/intel/intel-one-mono@V1.4.0/fonts/woff2/IntelOneMono-Regular.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Intel One Mono';
+  src: url('https://cdn.jsdelivr.net/gh/intel/intel-one-mono@V1.4.0/fonts/woff2/IntelOneMono-Bold.woff2')
+    format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --font-pixel: 'Mona12', var(--vp-font-family-base);
+  --font-pixel-text: var(--font-pixel);
+}
+/* 종이 색 (밝은 화면만. :root 에 두면 어두운 화면 배경까지 덮어써서 :not(.dark) 로 한정) */
+:root:not(.dark) {
+  --vp-c-bg: #fbfbfa;
+  --vp-c-bg-alt: #f4f4f1;
+  --vp-c-bg-elv: #fbfbfa;
+  --vp-c-bg-soft: #f1f1ee;
+}
+
+/* 상단 메뉴(내브바)의 모든 글자 */
+.VPNav,
+.VPNav :where(a, span, p, button, div),
+.VPNavScreen,
+.VPNavScreen :where(a, span, p, button, div),
+.VPMenu :where(a, span, p) {
+  font-family: var(--font-pixel);
+}
+.VPNavBarTitle .title {
+  font-size: 18px;
+  font-weight: 400;
+}
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .button .text,
+.VPMenu .VPMenuLink .link,
+.VPNavScreenMenuLink,
+.VPNavScreenMenuGroupLink,
+.DocSearch-Button-Placeholder {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* 검색창 단축키 표시(⌘ K)는 기호라 기본 글꼴 그대로 */
+.DocSearch-Button-Keys,
+.DocSearch-Button-Key {
+  font-family: var(--vp-font-family-base);
+}
+
+/* 글 페이지의 라벨: 사이드바 묶음 제목, 목차 제목, 편집 링크, 이전/다음 글 */
+.VPSidebarItem.level-0 > .item > .text,
+.VPDocAsideOutline .outline-title,
+.VPDocFooter .edit-link-button,
+.VPDocFooter .last-updated,
+.pager-link .desc,
+.vp-doc .q::before {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* 글 제목(# 제목): 24px */
+.vp-doc h1 {
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ## 구분선: 얇은 선 → 빗금 띠 (▦▦▦ 느낌) */
+.vp-doc h2 {
+  border-top: none;
+  background-image: repeating-linear-gradient(90deg, var(--vp-c-text-3) 0 3px, transparent 3px 6px);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: top left;
+}
+.dark .vp-doc h2 {
+  background-image: repeating-linear-gradient(90deg, var(--vp-c-divider) 0 3px, transparent 3px 6px);
+}
+
+/* Q 배지도 각지게 */
+.vp-doc .q::before {
+  border-radius: 0;
+}
+
+/* 각진 모서리: 코드 블록, 안내 상자, 검색창, 이전/다음 글, 인라인 코드 */
+.vp-doc div[class*='language-'],
+.vp-doc .custom-block,
+.DocSearch-Button,
+.pager-link,
+.vp-doc :not(pre) > code {
+  border-radius: 0 !important;
+}
+.pager-link {
+  border-color: var(--vp-c-divider) !important;
+}
+
+/* 상단 왼쪽 픽셀 로고: 8칸 × 3px = 24px 로 맞춰 칸이 또렷하게 */
+.VPNavBarTitle .logo {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+/* ── 글 페이지 크기 ──
+   본문은 움돋15 를 원래 크기 15px 로, 제목은 모나12 24px/18px, 작은 글자 12px.
+   코드는 Intel One Mono 14px (픽셀 글꼴이 아니라 크기 제약 없음) */
+:root {
+  --vp-code-font-size: 14px;
+  --vp-code-line-height: 1.7;
+}
+.vp-doc {
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+/* 제목은 모나12 그대로 */
+.vp-doc :is(h1, h2, h3) {
+  font-family: var(--font-pixel);
+}
+.vp-doc p,
+.vp-doc li,
+.vp-doc td,
+.vp-doc th,
+.vp-doc .custom-block p {
+  font-size: 15px;
+}
+.vp-doc h2 {
+  font-size: 24px;
+}
+.vp-doc h3 {
+  font-size: 18px;
+  font-weight: 400;
+}
+/* 질문(####) 등 작은 제목은 본문 글꼴 굵게 */
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+}
+.vp-doc .custom-block-title,
+.vp-doc .img-caption,
+.VPSidebarItem .text,
+.VPDocAsideOutline .outline-link {
+  font-size: 12px;
+}
+.VPSidebarItem .text,
+.VPDocAsideOutline .outline-link {
+  font-weight: 400;
 }

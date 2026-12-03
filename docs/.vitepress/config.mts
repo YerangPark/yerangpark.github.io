@@ -25,16 +25,10 @@ export default defineConfig({
   vite: { plugins: [tabSidebarReload(TAB_PAGES)] },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
-    // 한글 글꼴: Pretendard (화면에 쓰인 글자만 나눠 받는 dynamic subset 이라 가볍습니다)
+    // 파비콘: 미색 바탕 위 픽셀 R (어두운 브라우저 탭에서도 보이게 바탕을 깔았습니다)
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon-pixel.svg' }],
+    // 글꼴(모나12·Departure Mono)을 jsDelivr 에서 받으므로 미리 연결해 둡니다 (불러오기는 theme/custom.css)
     ['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }],
-    [
-      'link',
-      {
-        rel: 'stylesheet',
-        href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
-      },
-    ],
     ['meta', { name: 'theme-color', content: '#3c8772' }],
     ['meta', { property: 'og:title', content: SITE_TITLE }],
     ['meta', { property: 'og:description', content: SITE_DESCRIPTION }],
@@ -56,7 +50,8 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.svg',
+    // 상단 왼쪽 로고: 8×8 픽셀 R (밝은/어두운 화면용 초록이 달라 두 장)
+    logo: { light: '/logo-pixel.svg', dark: '/logo-pixel-dark.svg', alt: 'Rang Dev' },
 
     // 상단 메뉴
     nav: [

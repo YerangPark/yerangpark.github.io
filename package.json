@@ -10,10 +10,14 @@
     "preview": "vitepress preview docs"
   },
   "devDependencies": {
+    "@vite-pwa/vitepress": "^1.1.0",
+    "vite-plugin-pwa": "^1.3.0",
     "vitepress": "^1.6.4"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   },
   "packageManager": "pnpm@10.28.0",
   "engines": {

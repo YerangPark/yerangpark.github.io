@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { withPwa } from '@vite-pwa/vitepress'
 import { tabSidebar, tabSidebarReload } from './sidebar'
 import { headingClasses } from './headings'
 
@@ -13,7 +14,7 @@ const GITHUB_URL = 'https://github.com/yerangpark/yerangpark.github.io'
 // 왼쪽 메뉴를 제목으로 자동으로 만드는 탭 페이지 (docs/<이름>.md)
 const TAB_PAGES = ['blog', 'javascript', 'react', 'html-css', 'cs', 'algorithm-data-structure', 'trash']
 
-export default defineConfig({
+export default withPwa(defineConfig({
   lang: 'ko-KR',
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
@@ -26,6 +27,7 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     // 한글 글꼴: Pretendard (화면에 쓰인 글자만 나눠 받는 dynamic subset 이라 가볍습니다)
     ['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }],
     [
@@ -56,7 +58,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.svg',
+    // 왼쪽 위에는 사이트 이름만 (로고 그림은 탭 아이콘·앱 아이콘에만 씁니다)
 
     // 상단 메뉴
     nav: [
@@ -122,4 +124,50 @@ export default defineConfig({
 
     // 푸터는 theme/components/SiteFooter.vue 에서 직접 그립니다 (모든 페이지 맨 아래)
   },
-})
+
+
+  // ── PWA: 홈 화면에 추가·오프라인 읽기 ─────────────────────────
+  // 페이지(HTML)는 인터넷이 되면 항상 새로 받아 오고, 안 될 때만 저장해 둔 걸 보여 줍니다.
+  // 오래 나가 있다 돌아왔을 때 새 버전 확인은 theme/pwa.ts
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      name: SITE_TITLE,
+      short_name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      lang: 'ko',
+      start_url: '/',
+      display: 'standalone',
+      theme_color: '#3c8772',
+      background_color: '#ffffff',
+      icons: [
+        { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/pwa-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+    workbox: {
+      // 미리 저장: 화면을 그리는 코드·스타일·아이콘 (이미지·HTML 은 아래에서 열어 본 것만 저장)
+      globPatterns: ['**/*.{js,css,svg,woff2}'],
+      maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      navigateFallback: null,
+      runtimeCaching: [
+        {
+          urlPattern: ({ request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: { cacheName: 'pages', networkTimeoutSeconds: 4 },
+        },
+        {
+          urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === 'image',
+          handler: 'CacheFirst',
+          options: { cacheName: 'images', expiration: { maxEntries: 200 } },
+        },
+        {
+          urlPattern: ({ url }) => url.origin === 'https://cdn.jsdelivr.net',
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'cdn', cacheableResponse: { statuses: [0, 200] } },
+        },
+      ],
+    },
+  },
+}))

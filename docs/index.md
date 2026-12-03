@@ -13,8 +13,8 @@ hero:
       text: 면접 질문 보기
       link: /questions
     - theme: alt
-      text: 블로그 보기
-      link: /blog
+      text: GitHub 보기
+      link: https://github.com/YerangPark
 
 # 홈 화면 구역 제목과 설명. 문구만 바꾸면 됩니다. (그리는 코드: .vitepress/theme/index.ts)
 sections:

@@ -1,95 +1,53 @@
-<div align="center">
+# Just do dev!
 
-  # Chirpy Jekyll Theme
+https://yerangpark.github.io
 
-  A minimal, responsive and feature-rich Jekyll theme for technical writing.
+주제별 **기술 면접 핸드북**과 개발하며 배운 것을 기록하는 **블로그**를 한곳에 모은 VitePress 사이트입니다.
+예전 Jekyll(Chirpy) 블로그는 `legacy-jekyll` 브랜치에 그대로 남아 있습니다.
 
-  [![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy?color=brightgreen)][gem]&nbsp;
-  [![CI](https://github.com/cotes2020/jekyll-theme-chirpy/actions/workflows/ci.yml/badge.svg?branch=master&event=push)][ci]&nbsp;
-  [![Codacy Badge](https://app.codacy.com/project/badge/Grade/4e556876a3c54d5e8f2d2857c4f43894)][codacy]&nbsp;
-  [![GitHub license](https://img.shields.io/github/license/cotes2020/jekyll-theme-chirpy.svg)][license]&nbsp;
-  [![996.icu](https://img.shields.io/badge/link-996.icu-%23FF4D5B.svg)](https://996.icu)
+## 로컬에서 실행
 
-  [**Live Demo →**][demo]
+```bash
+pnpm install   # Node 20 이상
+pnpm dev       # localhost:5173
+pnpm build     # docs/.vitepress/dist 에 정적 사이트 생성
+pnpm preview   # 빌드 결과 미리보기
+```
 
-  [![Devices Mockup](https://chirpy-img.netlify.app/commons/devices-mockup.png)][demo]
+## 폴더 구조
 
-</div>
+```
+docs/
+├─ index.md                 # 홈 (히어로 + 주제 카드 + 최근 글)
+├─ posts/                   # 블로그
+│  ├─ <이름>.md             #   새 글
+│  └─ <이름>/index.md       #   옛 블로그에서 옮긴 글 (예전 주소 /posts/<이름>/ 유지)
+├─ javascript/ react/ cs/   # 핸드북: 주제별 질문과 답변
+├─ html-css/ algorithm/
+├─ questions/               # 전체 질문 목록
+├─ guide/                   # 사용법
+├─ public/                  # 이미지(assets/img), robots.txt 등 그대로 복사되는 파일
+└─ .vitepress/
+   ├─ config.mts            # 사이트 이름, 메뉴, 사이드바, 검색 설정
+   └─ theme/                # 색상, 글 목록·날짜·태그 컴포넌트
+```
 
-## Features
+## 새 글 쓰기
 
-<details>
-  <summary>
-    <i>Click to view features</i>
-  </summary>
-  <p>
+`docs/posts/YYYY-MM-DD-제목.md`를 만들고 맨 위에 정보를 적으면 글 목록에 자동으로 올라갑니다.
 
-  - Dark / Light Theme Mode
-  - Localized UI language
-  - Pinned Posts on Home Page
-  - Hierarchical Categories
-  - Trending Tags
-  - Table of Contents
-  - Last Modified Date
-  - Syntax Highlighting
-  - Mathematical Expressions
-  - Mermaid Diagrams & Flowcharts
-  - Dark / Light Mode Images
-  - Embed Videos
-  - Disqus / Utterances / Giscus Comments
-  - Built-in Search
-  - Atom Feeds
-  - PWA
-  - Google Analytics
-  - SEO & Performance Optimization
+```md
+---
+title: 글 제목
+date: 2026-12-03
+tags: [트러블슈팅, React]
+description: 목록에 보일 한 줄 요약
+---
+```
 
-  </p>
-</details>
+`draft: true`를 넣으면 목록에서 빠집니다. 자세한 형식은 사이트의 **가이드** 페이지를 보세요.
 
-## Documentation
+## 배포
 
-To explore usage, development, and upgrade guide of the project, please refer to the [**Wiki**][wiki].
-
-## Contributing
-
-Contributions (Issues/PRs/Discussions) are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated. For details, see the "[Contributing Guidelines][contribute-guide]".
-
-## Credits
-
-This theme is mainly built with [Jekyll][jekyllrb] ecosystem,
-[Bootstrap][bootstrap], [Font Awesome][icons] and some other [wonderful tools][lib].
-The avatar and favicon design come from [Clipart Max][image].
-
-Many thanks to the [contributors][contributors] who participated in the development
-and to the folks who reported bugs or shared ideas.
-
-Last but not least, thanks to [JetBrains][jetbrains] for providing the _Open Source License_.
-
-## Sponsoring
-
-If you'd like to sponsor this project, the following options are available.
-
-[![Ko-fi](https://img.shields.io/badge/Support_Me_on_Ko--fi-ff5e5b?logo=ko-fi&logoColor=white)][ko-fi]&nbsp;
-[![Wechat Pay](https://img.shields.io/badge/Tip_Me_on_WeChat-brightgreen?logo=wechat&logoColor=white)][donation]&nbsp;
-[![Alipay](https://img.shields.io/badge/Tip_Me_on_Alipay-blue?logo=alipay&logoColor=white)][donation]
-
-## License
-
-This work is published under [MIT License][license].
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[ci]: https://github.com/cotes2020/jekyll-theme-chirpy/actions/workflows/ci.yml?query=event%3Apush+branch%3Amaster
-[codacy]: https://app.codacy.com/gh/cotes2020/jekyll-theme-chirpy/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade
-[license]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/LICENSE
-[jekyllrb]: https://jekyllrb.com/
-[bootstrap]: https://getbootstrap.com/
-[icons]: https://fontawesome.com/
-[image]: https://www.clipartmax.com/middle/m2i8b1m2K9Z5m2K9_ant-clipart-childrens-ant-cute/
-[demo]: https://cotes2020.github.io/chirpy-demo/
-[wiki]: https://github.com/cotes2020/jekyll-theme-chirpy/wiki
-[contribute-guide]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/docs/CONTRIBUTING.md
-[contributors]: https://github.com/cotes2020/jekyll-theme-chirpy/graphs/contributors
-[lib]: https://github.com/cotes2020/chirpy-static-assets
-[jetbrains]: https://www.jetbrains.com/?from=jekyll-theme-chirpy
-[ko-fi]: https://ko-fi.com/coteschung/
-[donation]: https://sponsor.cotes.page/
+`main`에 push 하면 GitHub Actions(`.github/workflows/deploy.yml`)가 빌드해서 GitHub Pages에 올립니다.
+처음 한 번은 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 바꿔야 합니다.

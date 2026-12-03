@@ -1,0 +1,38 @@
+/* 브랜드 색상: 이 값만 바꾸면 링크·버튼·강조색이 함께 바뀝니다. */
+:root {
+  --vp-c-brand-1: #3c8772;
+  --vp-c-brand-2: #4a9e86;
+  --vp-c-brand-3: #5ab39a;
+  --vp-c-brand-soft: rgba(60, 135, 114, 0.14);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #3c8772 20%, #7cc6a8);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #3c877255 50%, #7cc6a855 50%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+  --vp-c-brand-1: #6cc3a6;
+  --vp-c-brand-2: #5ab39a;
+  --vp-c-brand-3: #4a9e86;
+  --vp-c-brand-soft: rgba(108, 195, 166, 0.16);
+}
+
+/* 한글 본문 가독성: 단어 중간에서 줄이 바뀌지 않게 */
+.vp-doc,
+.VPHero,
+.VPFeatures {
+  word-break: keep-all;
+}
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.85;
+}
+
+/* "답변 보기" 접기 블록을 조금 더 눈에 띄게 */
+.vp-doc .custom-block.details {
+  border-left: 3px solid var(--vp-c-brand-1);
+}
+.vp-doc .custom-block.details summary {
+  color: var(--vp-c-brand-1);
+}

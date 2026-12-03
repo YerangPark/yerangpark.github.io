@@ -7,7 +7,7 @@ hero:
   tagline: 면접 질문으로 정리한 CS·프론트엔드 지식과, 개발하면서 배운 것을 한곳에 모았습니다.
   image:
     src: /logo.svg
-    alt: 로고
+    alt: Just do dev! 로고
   actions:
     - theme: brand
       text: 핸드북 보기
@@ -15,16 +15,20 @@ hero:
     - theme: alt
       text: 블로그 보기
       link: /posts/
-    - theme: alt
-      text: 사용법
-      link: /guide/getting-started
+
+# 홈 화면 구역 제목과 설명. 문구만 바꾸면 됩니다. (그리는 코드: .vitepress/theme/index.ts)
+sections:
+  handbook:
+    title: 핸드북
+    details: 면접에서 자주 나오는 질문을 주제별로 묶어 답변과 함께 정리했어요.
+  recent:
+    title: 최근 글
+    details: 버그를 잡은 과정, 새로 써 본 도구, 회고처럼 개발하면서 배운 것을 남깁니다.
+    link: /posts/
+    linkText: 전체 글 보기 →
+    limit: 5
 
 features:
-  - icon: 📒
-    title: 블로그
-    details: 버그를 잡은 과정, 새로 써 본 도구, 회고처럼 개발하면서 배운 것을 날짜와 태그로 쌓습니다.
-    link: /posts/
-    linkText: 글 목록
   - icon: 🟨
     title: JavaScript
     details: 실행 컨텍스트, 클로저, this, 이벤트 루프, 프로토타입
@@ -45,37 +49,8 @@ features:
     title: 자료구조 · 알고리즘
     details: 자주 쓰는 자료구조와 문제 풀이 패턴
     link: /algorithm/data-structure
+  - icon: 🙋
+    title: 면접 질문 모음
+    details: 주제 구분 없이 질문만 한눈에 훑어보기
+    link: /questions/
 ---
-
-<div class="home-recent">
-
-## 최근 글
-
-<PostList :limit="5" :show-tags="false" />
-
-[전체 글 보기 →](/posts/)
-
-</div>
-
-<style>
-.home-recent {
-  max-width: 1152px;
-  margin: 48px auto 0;
-  padding: 0 24px;
-}
-@media (min-width: 640px) {
-  .home-recent { padding: 0 48px; }
-}
-@media (min-width: 960px) {
-  .home-recent { padding: 0 64px; }
-}
-.home-recent h2 {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-.home-recent > p a {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
-}
-</style>

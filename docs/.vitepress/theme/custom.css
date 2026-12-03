@@ -36,3 +36,16 @@
 .vp-doc .custom-block.details summary {
   color: var(--vp-c-brand-1);
 }
+
+/* 글 속 이미지: 문단에 이미지만 있으면 가운데 정렬 */
+.vp-doc p > img:only-child {
+  display: block;
+  margin: 0 auto;
+}
+/* 이미지 설명 (<p class="img-caption">) */
+.vp-doc .img-caption {
+  margin-top: -8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}

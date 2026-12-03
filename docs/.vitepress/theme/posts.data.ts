@@ -25,7 +25,10 @@ export default createContentLoader(['posts/*.md', 'posts/*/index.md'], {
         date: formatDate(p.frontmatter.date),
         tags: p.frontmatter.tags ?? [],
         description: p.frontmatter.description ?? '',
+        // 같은 날 쓴 글끼리는 시각까지 비교해 정렬 (date 에 시각이 없으면 0시)
+        time: new Date(p.frontmatter.date ?? 0).getTime() || 0,
       }))
-      .sort((a, b) => b.date.localeCompare(a.date))
+      .sort((a, b) => b.date.localeCompare(a.date) || b.time - a.time)
+      .map(({ time, ...post }) => post)
   },
 })

@@ -56,20 +56,10 @@ export default defineConfig({
         ],
       },
       { text: '면접 질문 모음', link: '/questions/', activeMatch: '/questions/' },
-      { text: '가이드', link: '/guide/getting-started', activeMatch: '/guide/' },
     ],
 
     // 왼쪽 사이드바: 경로별로 따로 보여 줍니다. 새 페이지를 만들면 여기에 한 줄 추가하세요.
     sidebar: {
-      '/guide/': [
-        {
-          text: '가이드',
-          items: [
-            { text: '이 사이트 사용법', link: '/guide/getting-started' },
-            { text: '기여하기', link: '/guide/contributing' },
-          ],
-        },
-      ],
       '/javascript/': [
         {
           text: 'JavaScript',
@@ -122,11 +112,6 @@ export default defineConfig({
 
     socialLinks: [{ icon: 'github', link: GITHUB_URL }],
 
-    editLink: {
-      pattern: `${GITHUB_URL}/edit/main/docs/:path`,
-      text: 'GitHub에서 이 페이지 고치기',
-    },
-
     // 검색 (K 또는 ⌘K / Ctrl+K)
     search: {
       provider: 'local',
@@ -160,7 +145,6 @@ export default defineConfig({
     },
 
     footer: {
-      message: '질문과 답변은 누구나 기여할 수 있습니다.',
       copyright: `© ${new Date().getFullYear()} ${SITE_TITLE}`,
     },
   },

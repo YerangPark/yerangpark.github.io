@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { data as posts } from '../posts.data'
 
-// 홈 화면의 "최근 글" 목록. 한 줄에 날짜 · 제목 · 태그를 보여 줍니다.
+// 홈 화면의 "최근 추가된 글" 목록. 한 줄에 날짜 · 단락 제목 · 어느 탭의 어느 노트인지를 보여 줍니다.
 const props = withDefaults(defineProps<{ limit?: number }>(), { limit: 5 })
 
 const list = computed(() => posts.slice(0, props.limit))
@@ -16,9 +16,7 @@ const list = computed(() => posts.slice(0, props.limit))
       <a :href="withBase(p.url)">
         <time :datetime="p.date">{{ p.date }}</time>
         <span class="title">{{ p.title }}</span>
-        <span v-if="p.tags.length" class="tags">
-          <span v-for="t in p.tags" :key="t">#{{ t }}</span>
-        </span>
+        <span class="category">{{ p.tab }}<template v-if="p.group"> · {{ p.group }}</template></span>
       </a>
     </li>
   </ul>
@@ -36,7 +34,7 @@ const list = computed(() => posts.slice(0, props.limit))
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas:
-    'date tags'
+    'date category'
     'title title';
   align-items: center;
   gap: 4px 12px;
@@ -48,7 +46,7 @@ const list = computed(() => posts.slice(0, props.limit))
 @media (min-width: 768px) {
   .recent a {
     grid-template-columns: 96px 1fr auto;
-    grid-template-areas: 'date title tags';
+    grid-template-areas: 'date title category';
     gap: 16px;
   }
 }
@@ -82,8 +80,8 @@ time {
   white-space: nowrap;
   transition: color 0.15s;
 }
-.tags {
-  grid-area: tags;
+.category {
+  grid-area: category;
   display: flex;
   justify-content: flex-end;
   gap: 8px;
@@ -91,7 +89,7 @@ time {
   color: var(--vp-c-text-2);
 }
 @media (max-width: 767px) {
-  .tags {
+  .category {
     justify-content: flex-start;
   }
   .title {

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { tabSidebar } from './sidebar'
 
 // ─────────────────────────────────────────────────────────────
 // 사이트 기본 정보: 여기만 바꿔도 사이트 이름/링크가 전부 바뀝니다.
@@ -15,8 +16,6 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   sitemap: { hostname: SITE_URL },
-  // 복사해서 쓰는 글 템플릿은 사이트에 올리지 않습니다.
-  srcExclude: ['posts/*template*.md'],
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
@@ -26,7 +25,7 @@ export default defineConfig({
   ],
 
   markdown: {
-    lineNumbers: false,
+    lineNumbers: true, // 코드 블록 줄 번호
     container: {
       tipLabel: '팁',
       warningLabel: '주의',
@@ -41,76 +40,38 @@ export default defineConfig({
 
     // 상단 메뉴
     nav: [
-      { text: 'Home', link: '/' },
-      { text: '블로그', link: '/posts/', activeMatch: '/posts/' },
-      {
-        text: '핸드북',
-        activeMatch: '/(javascript|react|cs|html-css|algorithm)/',
-        items: [
-          { text: 'JavaScript', link: '/javascript/' },
-          { text: 'React', link: '/react/' },
-          { text: 'CS 기초', link: '/cs/' },
-          { text: 'HTML/CSS', link: '/html-css/' },
-          { text: '자료구조', link: '/algorithm/data-structure' },
-          { text: '알고리즘', link: '/algorithm/' },
-        ],
-      },
-      { text: '면접 질문 모음', link: '/questions/', activeMatch: '/questions/' },
+      { text: '홈', link: '/' },
+      { text: 'Blog', link: '/blog', activeMatch: '^/blog' },
+      { text: 'JavaScript', link: '/javascript', activeMatch: '^/javascript' },
+      { text: 'React', link: '/react', activeMatch: '^/react' },
+      { text: 'HTML/CSS', link: '/html-css', activeMatch: '^/html-css' },
+      { text: 'CS', link: '/cs', activeMatch: '^/cs' },
+      { text: '알고리즘', link: '/algorithm', activeMatch: '^/algorithm' },
+      { text: '자료구조', link: '/data-structure', activeMatch: '^/data-structure' },
     ],
 
-    // 왼쪽 사이드바: 경로별로 따로 보여 줍니다. 새 페이지를 만들면 여기에 한 줄 추가하세요.
+    // 왼쪽 사이드바: 탭마다 그 페이지의 ##(묶음)·###(항목) 제목으로 자동으로 만듭니다 (sidebar.ts)
     sidebar: {
-      '/javascript/': [
-        {
-          text: 'JavaScript',
-          items: [
-            { text: '개요', link: '/javascript/' },
-            { text: '실행 컨텍스트와 스코프', link: '/javascript/execution-context' },
-          ],
-        },
-      ],
-      '/react/': [
-        {
-          text: 'React',
-          items: [
-            { text: '개요', link: '/react/' },
-            { text: '렌더링', link: '/react/rendering' },
-          ],
-        },
-      ],
-      '/cs/': [
-        {
-          text: 'CS 기초',
-          items: [
-            { text: '개요', link: '/cs/' },
-            { text: '네트워크', link: '/cs/network' },
-          ],
-        },
-      ],
-      '/html-css/': [
-        {
-          text: 'HTML/CSS',
-          items: [{ text: '개요', link: '/html-css/' }],
-        },
-      ],
-      '/algorithm/': [
-        {
-          text: '알고리즘',
-          items: [
-            { text: '자료구조', link: '/algorithm/data-structure' },
-            { text: '알고리즘', link: '/algorithm/' },
-          ],
-        },
-      ],
-      '/questions/': [
+      '/blog': tabSidebar('blog'),
+      '/javascript': tabSidebar('javascript'),
+      '/react': tabSidebar('react'),
+      '/html-css': tabSidebar('html-css'),
+      '/cs': tabSidebar('cs'),
+      '/algorithm': tabSidebar('algorithm'),
+      '/data-structure': tabSidebar('data-structure'),
+      '/questions': [
         {
           text: '면접 질문 모음',
-          items: [{ text: '전체 질문 목록', link: '/questions/' }],
+          collapsed: false,
+          items: [{ text: '전체 질문 목록', link: '/questions' }],
         },
       ],
     },
 
     socialLinks: [{ icon: 'github', link: GITHUB_URL }],
+
+    // 글 아래 "이 페이지 편집하기": 누르면 GitHub 에서 바로 고칠 수 있습니다.
+    editLink: { pattern: `${GITHUB_URL}/edit/main/docs/:path`, text: '이 페이지 편집하기' },
 
     // 검색 (K 또는 ⌘K / Ctrl+K)
     search: {
@@ -129,7 +90,7 @@ export default defineConfig({
     },
 
     // 한국어 UI 문구
-    outline: { level: [2, 3], label: '이 페이지 목차' },
+    outline: { level: [2, 4], label: '이 페이지 목차' },
     docFooter: { prev: '이전', next: '다음' },
     lastUpdated: { text: '마지막 수정' },
     darkModeSwitchLabel: '테마',

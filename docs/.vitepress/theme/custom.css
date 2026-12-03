@@ -49,3 +49,25 @@
   font-size: 13px;
   color: var(--vp-c-text-2);
 }
+
+/* 노트 단락 제목 아래 날짜 */
+.vp-doc .section-date {
+  margin-top: -8px !important;
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+
+/* 목차·링크를 눌러 같은 페이지 안에서 이동할 때 부드럽게 스크롤합니다.
+   (VitePress 는 오른쪽 목차 클릭 시 window.scrollTo 를 쓰므로 이 설정만으로 부드러워집니다.)
+   움직임 줄이기를 켠 사용자에게는 적용하지 않습니다. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 노트 제목(###) 아래 한 줄 설명 */
+.vp-doc .note-desc {
+  margin-top: -4px;
+  color: var(--vp-c-text-2);
+}

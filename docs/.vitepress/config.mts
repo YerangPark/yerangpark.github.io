@@ -11,7 +11,7 @@ const SITE_URL = 'https://yerangpark.github.io'
 const GITHUB_URL = 'https://github.com/yerangpark/yerangpark.github.io'
 
 // 왼쪽 메뉴를 제목으로 자동으로 만드는 탭 페이지 (docs/<이름>.md)
-const TAB_PAGES = ['blog', 'javascript', 'react', 'html-css', 'cs', 'algorithm', 'data-structure', 'trash']
+const TAB_PAGES = ['blog', 'javascript', 'react', 'html-css', 'cs', 'algorithm-data-structure', 'trash']
 
 export default defineConfig({
   lang: 'ko-KR',
@@ -64,16 +64,9 @@ export default defineConfig({
       { text: 'Blog', link: '/blog', activeMatch: '^/blog' },
       { text: 'JavaScript', link: '/javascript', activeMatch: '^/javascript' },
       { text: 'React', link: '/react', activeMatch: '^/react' },
-      { text: 'HTML/CSS', link: '/html-css', activeMatch: '^/html-css' },
+      { text: 'HTML·CSS', link: '/html-css', activeMatch: '^/html-css' },
       { text: 'CS', link: '/cs', activeMatch: '^/cs' },
-      {
-        text: '알고리즘·자료구조',
-        activeMatch: '^/(algorithm|data-structure)',
-        items: [
-          { text: '알고리즘', link: '/algorithm', activeMatch: '^/algorithm' },
-          { text: '자료구조', link: '/data-structure', activeMatch: '^/data-structure' },
-        ],
-      },
+      { text: '알고리즘·자료구조', link: '/algorithm-data-structure', activeMatch: '^/algorithm-data-structure' },
       // 맨 오른쪽: 더 이상 쓰지 않는(deprecated) 내용 보관
       { text: '🗑️', link: '/trash', activeMatch: '^/trash' },
     ],
@@ -112,7 +105,7 @@ export default defineConfig({
     },
 
     // 한국어 UI 문구
-    outline: { level: [2, 4], label: '이 페이지 목차' },
+    outline: { level: [2, 4], label: '목차' },
     docFooter: { prev: '이전', next: '다음' },
     lastUpdated: { text: '마지막 수정' },
     darkModeSwitchLabel: '테마',

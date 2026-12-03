@@ -11,20 +11,20 @@
 ## React
 
 - [컴포넌트는 언제 리렌더링되나요?](/react#when-rerender)
-- [가상 DOM과 재조정을 설명해 주세요.](/react#reconciliation)
+- [가상 DOM과 재조정(Reconciliation)을 설명해 주세요.](/react#reconciliation)
 
-## CS 기초
+## HTML·CSS
+
+- [시맨틱 마크업을쓰는 이유는 무엇인가요?](/html-css#semantic)
+- [`box-sizing: border-box`는 무엇을 바꾸나요?](/html-css#border-box)
+
+## CS
 
 - [브라우저 주소창에 URL을 입력하면 어떤 일이 일어나나요?](/cs#url-to-page)
 - [GET과 POST의 차이는 무엇인가요?](/cs#get-vs-post)
 - [CORS란 무엇이고 왜 필요한가요?](/cs#cors)
 
-## HTML/CSS
+## 알고리즘·자료구조
 
-- [시맨틱 마크업을 쓰는 이유는 무엇인가요?](/html-css#semantic)
-- [`box-sizing: border-box`는 무엇을 바꾸나요?](/html-css#border-box)
-
-## 자료구조
-
-- [배열과 연결 리스트의 차이는 무엇인가요?](/data-structure#array-vs-linked-list)
-- [스택과 큐는 어디에 쓰이나요?](/data-structure#stack-queue)
+- [배열과 연결 리스트의 차이는 무엇인가요?](/algorithm-data-structure#array-vs-linked-list)
+- [스택과 큐는 어디에 쓰이나요?](/algorithm-data-structure#stack-queue)

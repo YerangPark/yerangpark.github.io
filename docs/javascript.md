@@ -6,7 +6,7 @@
 
 [[toc]]
 
-## 면접 질문 {#questions}
+## 기술 질문 {#questions}
 
 ### 실행 컨텍스트와 스코프 {#execution-context-scope}
 
@@ -52,11 +52,9 @@ next() // 2
 - 클로저가 메모리 누수를 일으킬 수 있는 경우는?
 :::
 
-## 공부 노트 {#notes}
+## JavaScript 노트 {#javascript-notes}
 
-### JavaScript {#javascript-notes}
-
-#### 단축 평가 {#js-short-circuit-evaluation}
+### 단축 평가 {#js-short-circuit-evaluation}
 
 ```js
 var str = ''; // Falsy값.
@@ -66,7 +64,7 @@ var length = str && str.length;
 console.log(length); // ''
 ```
 
-##### 논리 연산자를 사용한 단축 평가
+#### 논리 연산자를 사용한 단축 평가
 
 논리합(||) 또는 논리곱(&&) 연산자 표현식의 평가 결과는 불리언 값이 아닐 수도 있다.
 
@@ -81,13 +79,13 @@ console.log(length); // ''
 
 단축평가는 표현식을 평가하는 도중에 평가 결과가 확정된 경우 나머지 평가 과정을 생략하는 것을 말한다.
 
-###### 논리곱 연산자 단축 평가
+##### 논리곱 연산자 단축 평가
 
 논리곱 연산자는 두 개의 피연산자가 모두 true로 평가될 때 true를 반환하므로, 좌항에서 우항으로 평가가 진행된다.
 
 그리고 논리 연산의 결과를 결정하는 **두 번째 피연산자가 표현식의 평가 결과를 결정**한다.
 
-###### 논리합 연산자 단축 평가
+##### 논리합 연산자 단축 평가
 
 논리합 연산자는 두 개의 피연산자 중 하나만 true로 평가되어도 true를 반환한다.
 
@@ -95,9 +93,9 @@ console.log(length); // ''
 
 그리고 논리 연산의 결과를 결정하는 **첫 번째 피연산자가 표현식의 평가 결과를 결정**한다.
 
-##### 사용 예제
+#### 사용 예제
 
-###### 1. 쉬운 예시
+##### 1. 쉬운 예시
 
 조건 달성 시 ‘완료’ 메세지 출력
 
@@ -123,7 +121,7 @@ let message = '';
 message = done ? '완료' : '미완료';
 ```
 
-###### 2. 변수가 null, undefined 일 때
+##### 2. 변수가 null, undefined 일 때
 
 객체를 가르키는 변수가 null 또는 undefined 일 경우 **타입 에러**가 발생한다.
 
@@ -141,7 +139,7 @@ var elem = null
 var value = elem && elem.value; // -> null
 ```
 
-###### 3. 매개변수 기본값 설정할 때
+##### 3. 매개변수 기본값 설정할 때
 
 함수를 호출할 때 인수를 전달하지 않으면 undefined가 할당된다.
 
@@ -164,7 +162,7 @@ getStringLength();      // -> 0
 getStringLength('abc'); // -> 3
 ```
 
-##### 옵셔널 체이닝 연산자
+#### 옵셔널 체이닝 연산자
 
 ES11(ECMAScript2020)에서 도입된 옵셔널 체이닝 연산자 ?.는 좌항의 피연산자가 null 도는 undefined인 경우 undefined를 반환하고, 그렇지 않으면 우항의 프로퍼티 참조를 이어간다.
 
@@ -197,7 +195,7 @@ console.log(length); // 0
 
 ☝? 옵셔널 체이닝 연산자는 <strong>Falsy값(false, undefined, null, 0, -0, NaN, ‘’)이라도 null 또는 undefined가 아니면 우항의 프로퍼티 참조를 이어간다.</strong>
 
-##### null 병합 연산자
+#### null 병합 연산자
 
 ES11(ECMAScript2020)에서 도입된 null 병합 연산자 ??는 좌항의 피연산자가 null 또는 undefined인 경우에 우항의 피연산자를 반환하고, 그렇지 않으면 좌항의 피연산자를 반환한다.
 
@@ -232,11 +230,11 @@ console.log(foo);
 
 ---
 
-#### 구조 분해 할당 {#js-destructuring}
+### 구조 분해 할당 {#js-destructuring}
 
 구조 분해 할당은 구조화된 배열과 같은 이터러블 또는 객체를 destructuring하여 1개 이상의 변수에 개별적으로 할당하는 것을 말한다. 배열과 같은 이터러블 또는 객체 리터럴에서 필요한 값만 추출하여 변수에 할당할 때 유용하다.
 
-##### in ES5
+#### in ES5
 
 **ES5**에서 구조화된 배열을 디스트럭처링하여 1개 이상의 변수에 할당하는 방법은 다음과 같다.
 
@@ -250,7 +248,7 @@ var three = arr[2];
 console.log(one, two, three); // 1 2 3
 ```
 
-##### in ES6
+#### in ES6
 
 ES6의 배열 디스트럭처링 할당은 배열의 각 요소를 배열로부터 추출하여 1개 이상의 변수에 할당한다. 이 때 **배열 디스트럭처링 할당의 대상(할당문의 우변)은 이터러블이어야 하며, 할당 기준은 배열의 인덱스다**. 즉 순서대로 할당된다.
 
@@ -266,11 +264,11 @@ console.log(one, two, three); // 1 2 3
 
 ---
 
-#### forEach()에서 break가 안 된다면 some()과 every() {#js-foreach-break-some-every}
+### forEach()에서 break가 안 된다면 some()과 every() {#js-foreach-break-some-every}
 
 PS중 forEach()에서 **break를 사용할 수 없다는 사실**을 깨달았다.<br>이를 해결하기 위해 <strong>some()과 every()</strong>를 알아봤다
 
-##### some()과 every()란?
+#### some()과 every()란?
 
 자바스크립트 배열 메서드 중 하나로, 배열의 각 요소를 순회하면서 **특정 조건을 만족하는지 검사**하는 역할을 한다.<br>둘 다 **콜백 함수를 실행하며, Boolean 값을 반환**한다.
 
@@ -281,7 +279,7 @@ PS중 forEach()에서 **break를 사용할 수 없다는 사실**을 깨달았�
 
 ---
 
-##### 📌 some() 사용법
+#### some() 사용법
 
 some()은 배열 요소 중 **하나라도** **주어진 조건을 만족**하면 즉시 **true를 반환**하고 순회를 멈춘다.
 
@@ -294,7 +292,7 @@ const hasLargeNumber = numbers.some(num => num > 10);
 console.log(hasLargeNumber); // true (12가 조건을 만족)
 ```
 
-###### some()의 특징
+##### some()의 특징
 
 - true를 만나면 **즉시 실행 종료**
 - **빈 배열**에서는 무조건 false 반환
@@ -305,7 +303,7 @@ console.log(hasLargeNumber); // true (12가 조건을 만족)
 
 ---
 
-##### 📌 every() 사용법
+#### every() 사용법
 
 every()는 배열 요소가 **모두** **조건을 만족해야 true를 반환**한다.<br>하나라도 조건을 만족하지 않으면 즉시 false를 반환하고 순회를 멈춘다.
 
@@ -318,7 +316,7 @@ const allEven = numbers.every(num => num % 2 === 0);
 console.log(allEven); // true (모든 숫자가 짝수)
 ```
 
-###### every()의 특징
+##### every()의 특징
 
 - **false를 만나면 즉시 실행 종료**
 - **빈 배열에서는 무조건** **true** **반환**
@@ -329,7 +327,7 @@ console.log(allEven); // true (모든 숫자가 짝수)
 
 ---
 
-##### 결론
+#### 결론
 
 | **메서드** | **역할** | **실행 종료 조건** |
 | --- | --- | --- |
@@ -338,29 +336,29 @@ console.log(allEven); // true (모든 숫자가 짝수)
 
 ---
 
-#### 초기화된 배열 만들기 {#js-init-array}
+### 초기화된 배열 만들기 {#js-init-array}
 
 두 가지 방법이 있는데, 주의할 점도 있다 꼭 끝까지 읽어보자.
 
-##### 1. `Array.from()` 방식
+#### 1. `Array.from()` 방식
 
 ```js
 const arr = Array.from({ length: 10 }, () => 0);
 ```
 
-###### 유연한 초기화가 가능하다
+##### 유연한 초기화가 가능하다
 
 ```yaml
 Array.from({ length: 10 }, (_, i) => i); // [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
-##### 2. `Array()` 방식
+#### 2. `Array()` 방식
 
 ```js
 const arr = Array(10).fill(0);
 ```
 
-###### `Array()`의 주의할 점
+##### `Array()`의 주의할 점
 
 객체나 배열과 같이 참조가 가능한 타입으로 fill을 하게 되면, **참조값 하나가 전체 요소에 fill**된다.<br>그래서 <strong>한 요소의 값만 바꿔도 전체가 바뀐다.</strong>
 
@@ -375,13 +373,13 @@ console.log(arr); // [ { a: 1 }, { a: 1 }, { a: 1 } ]
 
 ---
 
-#### async/await과 예전 방식 비교 {#async-await}
+### async/await과 예전 방식 비교 {#async-await}
 
 async와 await은 비동기 코드를 작성하고 처리하는 방식을 간단하고 직관적으로 만들어주는 문법이다. ES8(ES2017)에서 도입되었으며, Promise를 사용한 비동기 처리보다 가독성과 사용성을 크게 개선했다.
 
-##### 구 방식
+#### 구 방식
 
-###### XHttpRequest 방식
+##### XHttpRequest 방식
 
 - 모든 주요 브라우저에서 지원되므로 호환성 문제가 없다.
 - 하지만 콜백 지옥에 갇히거나, 코드 복잡도가 올라갈 수 있다.
@@ -406,7 +404,7 @@ function fetchData(callback) {
 }
 ```
 
-###### Promise 방식
+##### Promise 방식
 
 - then과 catch 메서드를 사용하여 비동기 작업을 체인으로 연결한다.
 
@@ -432,9 +430,9 @@ function fetchData(callback) {
     });
   ```
 
-##### 개선 버전
+#### 개선 버전
 
-###### async
+##### async
 
 - 항상 Promise를 반환한다.
 - 함수 내에서 await 키워드를 사용할 수 있다.
@@ -450,7 +448,7 @@ async function fetchData() {
 fetchData().then((data) => console.log(data)); // "Data fetched"
 ```
 
-###### await
+##### await
 
 - async 함수 내에서만 사용 가능함.
 - Promise가 처리될 때까지 비동기 함수를 일시 중지함.
@@ -469,7 +467,7 @@ async function fetchData() {
 fetchData();
 ```
 
-###### 조합
+##### 조합
 
 위 두개를 조합해서 비동기 코드를 아래와 같이 짤 수 있다.
 
@@ -500,86 +498,16 @@ fetchData();
 
 ---
 
-#### MIME과 MIME 타입, 뭐가 다를까? {#mime-type}
+### 모던 자바스크립트 27장: 배열 요점 정리 {#modern-js-ch27-array}
 
-![](/assets/img/tistory/2025-04-15-mime-type/img.png)
-
-웹 개발을 하다 보면 `Content-Type: application/json` 같은 헤더를 자주 보게 되는데, 여기서 말하는 **MIME 타입**은 뭘 의미하고, **MIME**와는 어떤 관계일까 궁금해졌다. **MIME와 MIME 타입의 개념 차이와 역할**을 정리할 것이다.
-
----
-
-##### MIME란?
-
-> MIME (Multipurpose Internet Mail Extensions)<br>원래는 이메일에서 텍스트 외에 이미지, 오디오, 파일 등을 첨부할 수 있게 만든 표준 규약이다.
-
-- 초기 이메일 시스템은 <strong>텍스트(ASCII 문자)</strong>만 전송 가능했음
-- MIME을 통해 이메일 본문에 **파일, 이미지, 비디오 등을 첨부**할 수 있게 됨
-- 이후 이 구조가 유용해서, **HTTP 같은 웹 프로토콜에서도 널리 사용**됨
-
----
-
-##### MIME 타입이란?
-
-> MIME의 표준 형식을 따라 콘텐츠의 종류를 표현하는 문자열
-
-MIME 타입은 **서버가 클라이언트에게 “이건 어떤 종류의 데이터야~”라고 알려주는 역할**을 한다.
-
-###### 📌 MIME 타입 형식
-
-```js
-<type>/<subtype>
-```
-
-###### 📌 예시
-
-| MIME 타입 | 설명 |
-| --- | --- |
-| `text/plain` | 일반 텍스트 |
-| `text/html` | HTML 문서 |
-| `application/json` | JSON 데이터 |
-| `image/png` | PNG 이미지 |
-| `video/mp4` | MP4 동영상 |
-
----
-
-##### MIME과 MIME 타입의 관계
-
-| 항목 | 설명 |
-| --- | --- |
-| **MIME** | 텍스트 외 다양한 콘텐츠 전송을 위한 **전체 프로토콜/표준** |
-| **MIME 타입** | MIME 표준 내에서 정의된 **개별 콘텐츠의 형식** |
-| **관계** | MIME 타입은 MIME의 **핵심 요소 중 하나**로, 콘텐츠의 종류를 명시 |
-
----
-
-##### 실제 사용 예 (HTTP)
-
-서버가 브라우저에게 JSON 데이터를 보낼 때:
-
-```js
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-“message”: “Hello, world!”
-}
-```
-
-- `Content-Type` 헤더가 바로 **MIME 타입**
-- 브라우저나 클라이언트는 이 값을 보고 **어떻게 파싱할지 결정**함
-
----
-
-#### 모던 자바스크립트 27장: 배열 요점 정리 {#modern-js-ch27-array}
-
-##### 배열이란?
+#### 배열이란?
 
 - 배열이란 여러개의 값을 순차적으로 나열한 자료구조.
 - 배열의 값은 요소(element)라고 부름.
 - 배열은 length 프로퍼티를 가짐
 - 배열은 배열 리터럴, Array 생성자 함수, Array.of, Array.from 메서드로 생성할 수 있음.
 
-##### 자바스크립트 배열은 배열이 아니다
+#### 자바스크립트 배열은 배열이 아니다
 
 - 자료구조에서 말하는 배열은 동일한 크기의 메모리 공간이 빈틈없이 연속적으로 나열된 자료구조를 말함.
 
@@ -598,14 +526,14 @@ Content-Type: application/json
 
 - 어떤 타입의 값이라도 배열의 요소가 될 수 있다.
 
-###### 일반적인 배열과 자바스크립트 배열의 장단점
+##### 일반적인 배열과 자바스크립트 배열의 장단점
 
 - 일반적인 배열은 인덱스로 요소에 빠르게 접근하지만, 삽입과 삭제 시에는 비효율적이다.
 - 자바스크립트 배열은 해시테이블로 구현된 객체이므로, 인덱스로 요소에 접근하는 경우 느리지만, **요소를 삽입 삭제하는 경우 일반 배열보다 빠르다**.
 - 인덱스로 배열에 요소에 접근할 때 일반적인 배열보다 느릴 수 밖에 없는 단점을 보완하려고
 - 일반 객체보다는 더 배열처럼 동작하도록 최적화하긴 했다.
 
-##### length 프로퍼티와 희소 배열
+#### length 프로퍼티와 희소 배열
 
 - length 프로퍼티에 임의의 숫자 값을 명시적으로 할당할 수 있다.
 
@@ -622,7 +550,7 @@ Content-Type: application/json
 
 - 배열에는 같은 타입의 요소를 연속적으로 위치시키는 것이 최선이다.
 
-##### 배열 생성
+#### 배열 생성
 
 - `new Array()` : 전달된 인수가 2개 이상이거나, 숫자가 아닌 경우 인수를 요소로 갖는 배열 생성
 
@@ -633,7 +561,7 @@ Content-Type: application/json
   - 두번째 인수로 전달한 콜백함수를 통해 **값을 만들면서 요소를 채울 수 있음**.
   - `(_, i) => i` 를 콜백으로 전달하면 요소 값으로 인덱스에 해당하는 값이 할당됨.
 
-##### 배열 요소의 삭제(delete와 splice)
+#### 배열 요소의 삭제(delete와 splice)
 
 - delete 연산자로 삭제하면 배열은 희소 배열이 된다. length값도 변하지 않는다.
 
@@ -641,14 +569,14 @@ Content-Type: application/json
 
   - `arr.splice(1, 1);` arr[1]부터 1개의 요소를 제거
 
-##### 배열 메서드
+#### 배열 메서드
 
 - 결과물을 반환하는 패턴이 두 가지이다.
 
   - 원본 배열을 직접 변경하는 메서드 : mutator method
   - 원본 배열 직접 변경 안하고, 새로운 배열 생성하여 반환하는 메서드 : accessor method
 
-###### Array.prototype.indexOf
+##### Array.prototype.indexOf
 
 - 원본 배열에 인수로 전달된 요소를 검색하여 인덱스를 반환한다.
 
@@ -670,7 +598,7 @@ Content-Type: application/json
   }
   ```
 
-###### Array.prototype.push ⭐️
+##### Array.prototype.push
 
 - push메서드는 성능 면에서 좋지 않다.
 
@@ -696,12 +624,12 @@ Content-Type: application/json
   const newArr = [1, ...arr];
   ```
 
-###### Array.prototype.concat
+##### Array.prototype.concat
 
 - 인수로 전달된 값들을 원본 배열의 마지막 요소로 추가한 새로운 배열을 반환
 - 원본 배열은 변경되지 않음
 
-###### Array.prototype.splice
+##### Array.prototype.splice
 
 - 원본 **배열의 중간에 요소를 추가**하거나, 중간에 있는 요소를 **제거**하는 경우 사용
 
@@ -717,32 +645,32 @@ Content-Type: application/json
 
 - 세 번째 요소를 전달하지 않으면 제거만 함.
 
-###### Arrray.prototype.slice
+##### Arrray.prototype.slice
 
 - 인수로 전달된 범위의 요소들을 **복사하여 배열로 반환**함.
 - 원본 배열은 변경되지 않음
 - 첫 번째 인수로 전달받은 인덱스부터 모든 요소를 복사하여 배열로 반환함.
 - 인수를 모두 생략하면 원본 배열의 복사본을 생성하여 반환함. (얕은 복사)
 
-###### Array.prototype.join
+##### Array.prototype.join
 
 - 원본 배열의 모든 요소를 문자열로 변환한 후, 구분자로 연결한 문자열을 반환함.
 - 기본 구분자는 `,` 콤마다.
 
-###### Array.prototype.reverse
+##### Array.prototype.reverse
 
 - reverse 메서드는 순서를 반대로 뒤집는다.
 - 원본 배열이 변경된다.
 
-###### Array.prototype.fill
+##### Array.prototype.fill
 
 - 인수로 전달받은 값을 배열의 처음부터 끝까지 요소로 채운다.
 
-###### Array.prototype.includes
+##### Array.prototype.includes
 
 - 특정 요소가 포함되어 있는지 확인하여 true 또는 false를 반환한다.
 
-###### Array.prototype.flat
+##### Array.prototype.flat
 
 - ES10(2019)에서 도입되었다.
 
@@ -757,7 +685,7 @@ Content-Type: application/json
   [1, [2, [3, [4]]]].flat(Infinity); // -> [1, 2, 3, 4]
   ```
 
-##### 배열 고차 함수
+#### 배열 고차 함수
 
 - 고차함수
 
@@ -771,13 +699,13 @@ Content-Type: application/json
 
 - ✏️ 특히 배열에서는 매우 유용한 고차함수들을 제공하기 때문에 알아두면 좋다!
 
-###### Array.prototype.sort
+##### Array.prototype.sort
 
 - 원본 배열을 직접 변경하여 정렬된 배열을 반환한다.
 - 기본적으로 오름차순이다.
 - 내림차순으로 정렬하려면 `reverse`메서드를 사용해서 뒤집어야 한다.
 
-###### 🚨 주의할 점!
+##### 주의할 점!
 
 - 숫자 요소로 이루어진 배열을 정렬할 때는 주의가 필요하다.
 
@@ -809,7 +737,7 @@ Content-Type: application/json
 
 - 비교 함수는 양수나 음수 또는 0을 반환해야 한다. 그래서 위 예제의 마지막줄이 안된다.
 
-###### 객체의 정렬
+##### 객체의 정렬
 
 ```js
 const todos = [
@@ -824,7 +752,7 @@ function compare(key) {
 todos.sort(compare('id')); // id를 기준으로 오름차순 정렬
 ```
 
-###### Array.prototype.forEach
+##### Array.prototype.forEach
 
 - 자신을 호출한 배열을 순회하면서 수행해야 할 처리를 콜백 함수로 전달받아 반복 호출한다.
 
@@ -839,18 +767,18 @@ todos.sort(compare('id')); // id를 기준으로 오름차순 정렬
 
 - for문에 비해 성능은 떨어지지만, 가독성은 더 좋다. 높은 성능이 필요한 경우가 아니면 forEach 메서드를 쓰는 것을 권장한다.
 
-###### Array.prototype.map
+##### Array.prototype.map
 
 - 배열의 보든 요소를 순회하며 콜백 함수를 실행하고, 그 반환값들로 구성된 새로운 배열을 반환한다.
 - 요소값을 다른 값으로 매핑한 새로운 배열을 생성하기 위한 고차함수다.
 - forEach와 동일하게 this 접근은 명시해주어야 하니 화살표 함수를 쓰자.
 
-###### Array.prototype.filter
+##### Array.prototype.filter
 
 - 콜백 함수의 반환값이 true인 요소로만 구성된 새로운 배열을 반환한다.
 - forEach, map과 동일하게 this 접근은 명시해주어야 하니 화살표 함수를 쓰자.
 
-###### Array.prototype.reduce
+##### Array.prototype.reduce
 
 - 얘는 좀 더 어렵다. 집중해서 보자.
 - 자신을 호출한 배열의 모든 요소를 순회하며 인수로 전달받은 콜백 함수를 반복 호출한다.
@@ -918,11 +846,9 @@ console.log(result); // [1, 2, 3, 5, 4];
 - 최대값, 최소값
 - 중첩 배열 평탄화
 
----
+## TypeScript 노트 {#typescript-notes}
 
-### TypeScript {#typescript-notes}
-
-#### key-value 데이터에 타입 붙이기: 인덱스 시그니처 {#ts-index-signature}
+### key-value 데이터에 타입 붙이기: 인덱스 시그니처 {#ts-index-signature}
 
 ![](/assets/img/tistory/2025-04-03-ts-index-signature/img.png)
 
@@ -948,7 +874,7 @@ const countryCodes: CountryCodes = {
 }
 ```
 
-##### 인덱스 시그니처
+#### 인덱스 시그니처
 
 ```ts
 type CountryCodes = {
@@ -962,7 +888,7 @@ const countryCodes: CountryCodes = {
 };
 ```
 
-###### 주의할 점 1
+##### 주의할 점 1
 
 단, 인덱스 시그니처는 타입에 명시한 규칙을 위반하지만 않으면 모두 허용한다.
 
@@ -974,7 +900,7 @@ const countryCodes: CountryCodes = {
 };
 ```
 
-###### 주의할 점 2
+##### 주의할 점 2
 
 만약, 한국 코드를 필수로 저장하되, string 뿐만 아니라 number 코드까지 저장하고 싶어서 아래와 같이 작성하면 에러가 발생한다.
 
@@ -993,11 +919,11 @@ const countryCodes: CountryCodes = {
 
 ---
 
-#### enum 열거형 사용하기 {#ts-enum}
+### enum 열거형 사용하기 {#ts-enum}
 
 이전 회사에서 enum을 굉장히 많이 서서 그런지 enum에 대한 갈구가 있었는데 TS에 enum타입이 있었구나!
 
-##### 숫자형 enum
+#### 숫자형 enum
 
 아래와 같이 작성하면 된다.
 
@@ -1016,7 +942,7 @@ const user1 = {
 
 C++에서와 동일하게 시작하는 숫자를 지정할 수 있다.
 
-##### 문자형 enum
+#### 문자형 enum
 
 ```ts
 enum Language {
@@ -1030,7 +956,7 @@ const user1 = {
 }
 ```
 
-##### TS를 빌드해서 JS가 되면서 enum이 제거되면 버그가 발생하는거 아니야?
+#### TS를 빌드해서 JS가 되면서 enum이 제거되면 버그가 발생하는거 아니야?
 
 아니다. TS를 빌드해도 enum은 JS에 객체 형태로 남아있게 된다.
 
@@ -1038,9 +964,9 @@ const user1 = {
 
 ---
 
-#### any, unknown 타입 {#ts-any-unknown}
+### any, unknown 타입 {#ts-any-unknown}
 
-##### any 타입
+#### any 타입
 
 - 자바스크립트처럼 어떤 타입이든지 변수에 담을 수 있게 하려면 'any' 타입을 사용하면 된다.
 - number값이 들어있어도, string 관련 메서드도 자유롭게 사용할 수 있게 된다.
@@ -1048,7 +974,7 @@ const user1 = {
 - 치트키 같은 타입이다. 근데 문제가 안발생하냐? -> NO! 문제가 💥**런타임에 발생**💥한다. (최악의 상황)
 - 쓰지 말자.
 
-##### unknown 타입
+#### unknown 타입
 
 - any와 마찬가지로 어떤 타입이든 담을 수 있다.
 - 하지만, any와는 다르게 반대로 **다른 타입에 unknown 타입의 값을 대입할 수 없다**.
@@ -1072,7 +998,7 @@ if (typeof unknownVar === "number") {
 
 ---
 
-#### 타입 호환성: 업캐스팅과 다운캐스팅 {#ts-upcasting-downcasting}
+### 타입 호환성: 업캐스팅과 다운캐스팅 {#ts-upcasting-downcasting}
 
 타입스크립트의 타입은 집합이다.
 
@@ -1082,7 +1008,7 @@ if (typeof unknownVar === "number") {
 
 number literal 타입은 number타입에 포함되는 구조라서 number타입은 **슈퍼타입**, number literal타입은 **서브타입**이라고 부를 수 있다.
 
-##### 타입 호환성
+#### 타입 호환성
 
 ![](/assets/img/tistory/2025-04-11-ts-upcasting-downcasting/img.png)
 
@@ -1090,9 +1016,9 @@ number literal 타입은 number타입에 포함되는 구조라서 number타입�
 
 ---
 
-#### 객체 타입의 값을 변경할 때 주의사항: 불변성 {#ts-immutability}
+### 객체 타입의 값을 변경할 때 주의사항: 불변성 {#ts-immutability}
 
-##### 불변성
+#### 불변성
 
 불변성이란 **데이터가 최초 생성된 후 그 상태를 변경할 수 없는 성질**이다. 불변성을 지키는 것은 예측이 가능하고, 안정적인 코드를 만드는데 중요하다. 그런데, 객체와 배열같은 참조 타입은 **가변적**이다. 예를 들어, 객체의 프로퍼티 값을 변경할 수 있다. 다음과 같이 말이다.
 
@@ -1109,7 +1035,7 @@ const updatedPerson = { ...person, age: 28 };
 
 추가적으로 스프레드 연산자, `Object.assign()`, `Object.freeze()`와 같은 내장 기능을 활용하거나, Immutable js와 같은 도구를 활용할 수 있다.
 
-##### 불변성을 유지하면 성능 측면에서 안좋지 않나?
+#### 불변성을 유지하면 성능 측면에서 안좋지 않나?
 
 업데이트마다 새로운 객체를 생성해야 하므로 메모리 비용이 약간 증가할 수 있다. 하지만 이 비용은 일반적으로 무시할만한 수준이고, 불변성 유지는 <strong>장기적으로 유지보수성과 안정성을 크게 향상시킨다.</strong>
 
@@ -1117,9 +1043,9 @@ const updatedPerson = { ...person, age: 28 };
 
 ---
 
-#### 객체 타입 간 호환성 {#ts-object-compatibility}
+### 객체 타입 간 호환성 {#ts-object-compatibility}
 
-##### 객체에도 슈퍼타입이 있다.
+#### 객체에도 슈퍼타입이 있다.
 
 아래 예제를 보면,
 
@@ -1155,7 +1081,7 @@ animal = dog; // ✅ OK
 dog = animal; // ❌ NO
 ```
 
-##### 초과 프로퍼티 검사
+#### 초과 프로퍼티 검사
 
 아래와 같은 코드가 있을 때, Book은 슈퍼타입이므로, book2 변수 선언 시 서브타입에 해당하는 값으로 초기화하려고 하면 오류가 발생한다.
 
@@ -1188,9 +1114,9 @@ let book2: Book = { // 오류 발생
 
 ---
 
-#### 타입 단언 {#ts-type-assertion}
+### 타입 단언 {#ts-type-assertion}
 
-##### 타입 단언이 뭘까
+#### 타입 단언이 뭘까
 
 ```ts
 type Person = {
@@ -1216,7 +1142,7 @@ person.name = "";
 person.age = 23;
 ```
 
-##### 초과 프로퍼티에서도 유용!
+#### 초과 프로퍼티에서도 유용!
 
 정말 어쩔 수 없이 기존 타입에 특정 프로퍼티를 추가해야 할 때도 이용 가능하다.
 
@@ -1233,7 +1159,7 @@ let dog: Dog = {
 } as Dog
 ```
 
-##### 타입 단언의 규칙
+#### 타입 단언의 규칙
 
 - A가 B의 슈퍼타입이거나
 - A가 B의 서브타입이어야 한다.
@@ -1246,7 +1172,7 @@ let num3 = 10 as string;  // ❌ number와 string 타입은 슈퍼-서브 관계
 let num3 = 10 as unknown as string; // ✅ 다중 단언을 이용하면 통과한다. 근데 쓰지말자.
 ```
 
-##### const 단언
+#### const 단언
 
 일반적인 변수를 const로 선언한 것 처럼 만들어주는 방법
 
@@ -1263,7 +1189,7 @@ let cat = {
 // 모든 프로퍼티가 readonly를 갖도록 단언됨
 ```
 
-##### Non null 단언
+#### Non null 단언
 
 익명 게시글 작성이 가능할 때 아래와 같은 코드가 있다고 하자.
 
@@ -1284,7 +1210,7 @@ const len: number = post.author!.length;
 
 ---
 
-#### instanceof와 in 타입 가드 {#ts-type-guard}
+### instanceof와 in 타입 가드 {#ts-type-guard}
 
 ```ts
 type Person = {
@@ -1305,13 +1231,13 @@ function func(value: number | string | Date | null | Person) {
 }
 ```
 
-##### instanceof 타입가드
+#### instanceof 타입가드
 
 instanceof를 이용하면 <strong>내장 클래스 타입을 보장할 수 있는 타입가드를 만들 수 있다.</strong>
 
 그러나 `Instanceof`는 **내장 클래스 또는 직접 만든 클래스에만 사용이 가능**한 연산이다. 따라서 직접 만든 타입(예시에서는 `Person`)과 함께 사용할 수 없다.
 
-##### in 타입 가드
+#### in 타입 가드
 
 우리가 직접 만든 타입과 함께 사용하려면 다음과 같이 in 연산자를 이용해야 한다.
 
@@ -1319,7 +1245,7 @@ instanceof를 이용하면 <strong>내장 클래스 타입을 보장할 수 있�
 
 ---
 
-#### 서로소 유니온 타입: 묶어서 선언할 때 유의할 점 {#ts-discriminated-union}
+### 서로소 유니온 타입: 묶어서 선언할 때 유의할 점 {#ts-discriminated-union}
 
 아래 예제에서 **1번 방법**을 이용하면, 아래 사항을 알 수 없다.
 
@@ -1381,7 +1307,7 @@ function processResult(task: AsyncTask) {
 
 ---
 
-#### 함수 타입 {#ts-function-type}
+### 함수 타입 {#ts-function-type}
 
 함수 타입은 어떤 "타입의" 매개변수를 받고, 어떤 "타입의" 결과값을 반환하는지 표현한다.<br>반환값 타입은 생략해도 알아서 추론하기 때문에 생략해도 괜찮다.
 
@@ -1391,7 +1317,7 @@ function func(a: number, b: number) {
 }
 ```
 
-##### 화살표 함수의 타입
+#### 화살표 함수의 타입
 
 일반 함수에서와 동일하게 반환값 타입은 생략해도 알아서 추론하기 때문에 생략해도 괜찮다.
 
@@ -1399,7 +1325,7 @@ function func(a: number, b: number) {
 const add = (a: number, b: number): number => a + b;
 ```
 
-##### 필수 매개변수와 선택적 매개변수
+#### 필수 매개변수와 선택적 매개변수
 
 ```ts
 function intruduce(name = "머랑", tall: number) {
@@ -1413,7 +1339,7 @@ introduce("머랑이");
 
 매개변수명 뒤에 `?`를 붙여서 선택적 매개변수로 설정할 수 있다.<br>단, 선택적 매개변수를 이용할 때는 타입가드를 붙여주어 에러를 방지하자.<br>그리고 선택적 매개변수는 항상 필수 매개변수보다 뒷쪽에 위치해야 한다.
 
-##### 가변 길이 매개변수
+#### 가변 길이 매개변수
 
 ```ts
 functino getSum(...rest: number[]) {

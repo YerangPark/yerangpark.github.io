@@ -4,7 +4,7 @@
 
 [[toc]]
 
-## 면접 질문 {#questions}
+## 기술 질문 {#questions}
 
 ::: info 앞으로 정리할 질문
 - 상태 관리
@@ -30,22 +30,20 @@ React는 렌더링 결과를 가벼운 객체 트리로 만들고, 이전 트리
 - 엘리먼트 타입이 다르면 하위 트리를 통째로 새로 만듭니다.
 - 리스트는 `key`로 같은 항목인지 판단합니다. 그래서 인덱스를 key로 쓰면 순서가 바뀔 때 상태가 엉킬 수 있습니다.
 
-## 공부 노트 {#notes}
+## React 노트 {#react-notes}
 
-### React {#react-notes}
-
-#### 프로젝트 만들기 {#react-create-project}
+### 프로젝트 만들기 {#react-create-project}
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/dvQMbg7n6mY?si=4oIZayRPwTXWtFCS)
 
-##### 📌 프로젝트 시작하기
+#### 프로젝트 시작하기
 
 - 프로젝트 만들기 : npx create-react-app {디렉토리 명}
 - 웹 서버 시작하기(웹 페이지 띄우기) : npm start
 
 서버 구동 시 자동으로 `http://localhost:3000` 주소를 가지는 웹 페이지가 뜨고, src/App.js 파일을 열어 수정 후 저장하면 수정 내용이 즉시 반영된다. (이걸 Hot Module Replacement, **HMR**이라고 부른다.)
 
-##### 📌 디렉토리 구성 알아보기
+#### 디렉토리 구성 알아보기
 
 - node_modules : 프로젝트 실행 시 사용되는 dependancy 모듈들이 모두 모여있는 곳. 여기 설치된 내용들은 package.json안에 기록되어 있다. 이 폴더를 지우면 프로젝트 구동이 안되지만 npm install로 재설치할 수 있다. 이 폴더는 git에서 관리하지 않는다.
 - public : 다른 파일은 중요하지 않고, index.html 파일 내부의 root라는 id를 갖는 div 내부에 리액트 코드가 실행되서 만들어진 DOM이 구현된다.
@@ -66,7 +64,7 @@ root.render(
 
 그리고 파일 하단부에 reportWebVitals() 함수 호출부와 같은 폴더에 있는 관련 js파일을 지운다. (성능 체크를 위한 함수인데 안 쓴다고 한다.)
 
-##### ❌ 서버 종료하기
+#### 서버 종료하기
 
 control + C 를 누르면 서버를 종료할 수 있다.
 
@@ -81,7 +79,7 @@ control + C 를 누르면 서버를 종료할 수 있다.
 },
 ```
 
-##### 📌 개발자 도구로 html 구조와 js파일을 함께 분석
+#### 개발자 도구로 html 구조와 js파일을 함께 분석
 
 ![](/assets/img/tistory/2023-11-03-react-create-project/img.png)
 
@@ -92,11 +90,11 @@ control + C 를 누르면 서버를 종료할 수 있다.
 
 ---
 
-#### 컴포넌트와 JSX {#react-component-jsx}
+### 컴포넌트와 JSX {#react-component-jsx}
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/6szcPNsEGsw?si=AWrCvv9roHeIgjgi)
 
-##### 📌 컴포넌트란
+#### 컴포넌트란
 
 리엑트로 만든 페이지는 컴포넌트들로 구성된다. 페이지들 단위로 작성되는 것이 아니라, 각 부분을 컴포넌트로 만들어서 조립해서 사용한다. 비슷한 부분은 코드를 재사용할 수 있고 유지보수가 쉬워진다는 장점이 있다. 아래의 예시를 보자.
 
@@ -105,7 +103,7 @@ control + C 를 누르면 서버를 종료할 수 있다.
 
 더 자세히 쪼개자면 뉴스 컴포넌트 안에 단일 뉴스 컴포넌트, 탭 컴포넌트 ... 등으로 또 나눌 수 있다. 이런 컴포넌트는 다른 페이지에서도 재사용이 가능하다.
 
-###### 💻 코드로 돌아가기
+##### 코드로 돌아가기
 
 ```js
 import logo from './logo.svg';
@@ -141,7 +139,7 @@ export default App;
 
 추가로, 컴포넌트명은 대문자로 시작하도록 작성하며, 지금 이 함수가 리턴하는 것은 **JSX**(Javascript XML)다. 이 부분을 직접 작성해보자!
 
-##### 🧑‍💻 JSX 직접 작성해 보기
+#### JSX 직접 작성해 보기
 
 ```jsx
 import './App.css';
@@ -167,11 +165,11 @@ export default App;
 
 ---
 
-#### 컴포넌트 직접 만들어보기 {#react-make-component}
+### 컴포넌트 직접 만들어보기 {#react-make-component}
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/dvQMbg7n6mY?si=4oIZayRPwTXWtFCS)
 
-##### ✏️ Hello 컴포넌트 작성하기
+#### Hello 컴포넌트 작성하기
 
 src 하위에 component 디렉터리를 생성하여 내부에 Hello.js 파일을 만든다.
 
@@ -188,7 +186,7 @@ export default function Hello() {
 }
 ```
 
-##### 📌 만든 Hello 컴포넌트 사용하기
+#### 만든 Hello 컴포넌트 사용하기
 
 App.js에서 컴포넌트를 포함한다.
 
@@ -208,14 +206,14 @@ export default App;
 - &lt;Hello> 태그를 이용해 컴포넌트를 그린다.
 - &lt;Hello> ... &lt;/Hello>와 같이 표현해도 되지만, 태그 안쪽에 적을 것이 없으면 &lt;Hello />와 같이 단일태그로 표현하자.
 
-##### ✏️ Welcome 컴포넌트 작성하기
+#### Welcome 컴포넌트 작성하기
 
 Welcome도 Hello컴포넌트와 같이 작성하되, &lt;p> 태그가 아닌 &lt;h2> 태그로 작성했다.
 
 ![여기까지의 결과물](/assets/img/tistory/2023-11-03-react-make-component/img.png)
 <p class="img-caption">여기까지의 결과물</p>
 
-##### ✏️ Hello 컴포넌트 안에 World 컴포넌트 작성하기
+#### Hello 컴포넌트 안에 World 컴포넌트 작성하기
 
 <strong>📄 World.js</strong>
 
@@ -242,11 +240,11 @@ export default function Hello() {
 
 이렇게 만들어둔 태그는 어디든, 몇 번이든 **재사용이 가능**하다!
 
-###### 미리보기
+##### 미리보기
 
 ![](/assets/img/tistory/2023-11-03-react-make-component/img_1.png)
 
-###### 구조
+##### 구조
 
 ![](/assets/img/tistory/2023-11-03-react-make-component/img_2.png)
 
@@ -254,11 +252,11 @@ export default function Hello() {
 
 ---
 
-#### CSS 작성법 {#react-css}
+### CSS 작성법 {#react-css}
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/-1auqB4hvus?si=0UKxv_IyDT21FG9A)
 
-##### 1. 인라인 스타일 사용하기
+#### 1. 인라인 스타일 사용하기
 
 태그에 스타일 옵션을 이용하여 스타일을 적용하는 방법이다. 단, **스타일 옵션의 값은 객체**가 들어가야 하므로, 중괄호가 2중으로 작성되어야 한다. (코딩앙마님 강의와는 다르게 보기 편하도록 컴포넌트를 임의로 하나 추가했다.)
 
@@ -280,7 +278,7 @@ export default function CssStyleTest() {
 
 ![](/assets/img/tistory/2023-11-03-react-css/img.png)
 
-##### 2. css파일 사용하기
+#### 2. css파일 사용하기
 
 src 디렉터리에 가보면 index.css와 App.css파일이 있다. index.css는 전체 프로젝트에 영향을 미치는 스타일 시트이고, App.css에는 App 컴포넌트에만 한정된 내용이 들어가 있다.
 
@@ -302,11 +300,11 @@ src 디렉터리에 가보면 index.css와 App.css파일이 있다. index.css는
 }
 ```
 
-###### 미리보기
+##### 미리보기
 
 ![](/assets/img/tistory/2023-11-03-react-css/img_1.png)
 
-###### 이번엔 Hello.css를 새로 만들어서 테스트해보자
+##### 이번엔 Hello.css를 새로 만들어서 테스트해보자
 
 <strong>📄 Hello.css</strong>
 
@@ -320,12 +318,12 @@ src 디렉터리에 가보면 index.css와 App.css파일이 있다. index.css는
 
 <strong>📄 Hello.js</strong> 상단에 import문 추가 : `import './Hello.css';`
 
-###### 미리보기
+##### 미리보기
 
 ![오! 바뀌었다!](/assets/img/tistory/2023-11-03-react-css/img_2.png)
 <p class="img-caption">오! 바뀌었다!</p>
 
-###### 이번엔 App.js에도 box 클래스를 갖는 태그를 중복으로 추가해보자
+##### 이번엔 App.js에도 box 클래스를 갖는 태그를 중복으로 추가해보자
 
 코드는 계속 반복되니 생략하겠음. 그리고 태그 내부에 텍스트를 구분이 가도록 수정해보았다. 그랬더니 결과는..
 
@@ -344,7 +342,7 @@ src 디렉터리에 가보면 index.css와 App.css파일이 있다. index.css는
 
 ---
 
-##### 3. CSS 모듈을 활용한 방법
+#### 3. CSS 모듈을 활용한 방법
 
 이 방법은 각 컴포넌트에 특화된 CSS를 작성하기 위한 방법이다.
 
@@ -365,7 +363,7 @@ import styles from './Hello.module.css';
 ![드디어 생각했던 대로 바뀌었다!](/assets/img/tistory/2023-11-03-react-css/img_6.png)
 <p class="img-caption">드디어 생각했던 대로 바뀌었다!</p>
 
-###### App.module.css를 새로 추가해보자
+##### App.module.css를 새로 추가해보자
 
 기존에 App.css에 추가했던 .box 스타일 내용을 고대로 잘라서 붙여넣고, App.js를 방금과 동일하게 import 후 객체를 이용하도록 수정한다.
 
@@ -385,7 +383,7 @@ function App() {
 export default App;
 ```
 
-###### 요소 까보기
+##### 요소 까보기
 
 ![](/assets/img/tistory/2023-11-03-react-css/img_7.png)
 
@@ -397,7 +395,7 @@ export default App;
 
 ---
 
-#### 이벤트 처리 {#react-event-handling}
+### 이벤트 처리 {#react-event-handling}
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/MzVq1vddlSI?si=5qNjc64AbTTj64JJ)
 
@@ -415,7 +413,7 @@ export default function Hello() {
 }
 ```
 
-##### 방법 1. 함수
+#### 방법 1. 함수
 
 showName() 함수를 추가하여, 버튼의 onClick 옵션으로 넣어준다.
 
@@ -435,7 +433,7 @@ export default function Hello() {
 }
 ```
 
-##### 방법 2. 인라인 함수로 작성
+#### 방법 2. 인라인 함수로 작성
 
 onClick 옵션에 바로 함수를 작성하여 이용하는 방법이다.
 
@@ -453,7 +451,7 @@ export default function Hello() {
 }
 ```
 
-###### 인자 이용하기
+##### 인자 이용하기
 
 이 방법의 장점은 인자에 값을 넘겨서 표현하기가 편하다는 것이다. showAge() 함수를 이용하는 부분을 보자.
 
@@ -478,7 +476,7 @@ export default function Hello() {
 }
 ```
 
-##### onChange 옵션 이용하기
+#### onChange 옵션 이용하기
 
 ```js
 export default function Hello() {
@@ -542,13 +540,13 @@ export default function Hello() {
 
 ---
 
-#### state, useState (이벤트로 DOM 값 수정하는 법) {#react-state-usestate}
+### state, useState (이벤트로 DOM 값 수정하는 법) {#react-state-usestate}
 
 state는 컴포넌트가 가지고 있는 속성값이다. 이 속성값이 변하면 React는 자동으로 UI를 다시 그려준다.
 
 그래서 사용자 입장에서 다시 그려줄 필요가 없어 편리하다는 장점이 있다.
 
-###### 예제) 📄 Hello.js
+##### 예제) Hello.js
 
 ```js
 export default function Hello() {
@@ -571,7 +569,7 @@ changeName() 함수는 이름이 Mike일 때는 Jane으로, Mike가 아니면 Mi
 
 🤔 근데, 버튼을 아무리 클릭해도 내용은 바뀌지 않는다. 🤔 콘솔 로그로 함수 내부에서 name 변수의 값을 찍어보면 정상적으로 Jane이라고 나오지만, <strong>변수의 값이 바뀌어도 DOM이 업데이트되지 않는다.</strong> 여기서의 **name은 state가 아니다. 단순히 변수값**이라서 컴포넌트가 관리하는 값이 아니므로 리액트가 인지하지 못하고, 값이 바뀌어도 DOM을 업데이트 해주지 않는 것이다.
 
-###### 바닐라 자바스크립트에서는 이렇게 작성한다.
+##### 바닐라 자바스크립트에서는 이렇게 작성한다.
 
 ```js
 export default function Hello() {
@@ -589,13 +587,13 @@ export default function Hello() {
 }
 ```
 
-##### 리액트가 변수 값의 변화를 인지할 수 있도록 작성하는 방법!
+#### 리액트가 변수 값의 변화를 인지할 수 있도록 작성하는 방법!
 
 그렇다면 리액트가 인지할 수 있도록 state로 만드는 방법이 뭘까? 리액트 Hook인 **useState**를 사용하면 된다.
 
 Hook은 리액트의 16.8버전부터 사용할 수 있다. 초기의 리액트는 state와 lifeCycle을 관리하려면 Class형 컴포넌트를 만들어야 했다. 그리고 단순히 UI만 표현해주는 컴포넌트를 함수형으로 작성했다. 리액트 16.8버전부터는 모든 컴포넌트를 함수형으로 만들 수 있게 되었고, 이것을 이용하여 함수형 컴포넌트에서도 state와 lifeCycle을 관리할 수 있게 되었다.
 
-###### useState()
+##### useState()
 
 ```js
 import { useState } from "react";
@@ -620,7 +618,7 @@ const [name, setName] = useState(); 에서 **name은 state**이고, **setName �
 ![결과물!](/assets/img/tistory/2023-11-05-react-state-usestate/ezgif.com-video-to-gif.gif)
 <p class="img-caption">결과물!</p>
 
-##### Hello 컴포넌트가 3개라면, 버튼은 어떻게 동작할까?
+#### Hello 컴포넌트가 3개라면, 버튼은 어떻게 동작할까?
 
 ![3개의 이름, 3개의 버튼이 있다.](/assets/img/tistory/2023-11-05-react-state-usestate/ezgif_1.gif)
 <p class="img-caption">3개의 이름, 3개의 버튼이 있다.</p>
@@ -629,9 +627,9 @@ const [name, setName] = useState(); 에서 **name은 state**이고, **setName �
 
 ---
 
-#### props (컴포넌트에 프로퍼티로 인자 전달하기) {#react-props}
+### props (컴포넌트에 프로퍼티로 인자 전달하기) {#react-props}
 
-##### 코드 작성
+#### 코드 작성
 
 **App.js**
 
@@ -688,7 +686,7 @@ props로 전달받은 age를 Hello 컴포넌트에서 state로 이용할 수 있
 
 ---
 
-#### 함수 직접 호출과 래핑 함수의 차이 {#react-function-call-vs-wrapper}
+### 함수 직접 호출과 래핑 함수의 차이 {#react-function-call-vs-wrapper}
 
 Save버튼이 클릭되었을 때 onSave(id, value)가 호출되도록 하였지만, 함수를 직접 호출하여서 문제가 발생했다.
 
@@ -711,7 +709,7 @@ Save버튼이 클릭되었을 때 onSave(id, value)가 호출되도록 하였지
 
 화살표 함수를 사용하여 래핑했다. 이렇게 하면 렌더링 시에는 실행되지 않고, 이벤트 발생 시에만 해당 함수가 호출된다.
 
-##### 그런데, 왜일까?
+#### 그런데, 왜일까?
 
 `onSave()`와 같이 함수명 뒤에 괄호를 붙이면 해당 함수가 즉시 실행된다.
 
@@ -723,7 +721,7 @@ Save버튼이 클릭되었을 때 onSave(id, value)가 호출되도록 하였지
 
 ---
 
-#### 빌드 결과물 저장 경로 변경 {#react-build-output-path}
+### 빌드 결과물 저장 경로 변경 {#react-build-output-path}
 
 리엑트 프로젝트에서 빌드를 하면 frontend/build 경로에 결과물이 저장된다.
 
@@ -760,7 +758,7 @@ monorepo/
 
 ---
 
-#### 파일 분리하기 (파일 관리 전략) {#react-file-structure}
+### 파일 분리하기 (파일 관리 전략) {#react-file-structure}
 
 리액트를 학습하고 처음으로 진행한 토이 프로젝트에서 App.js 파일이 굉장히 무거워졌다.(생각없이 짜서..)
 
@@ -837,7 +835,7 @@ src/
 
 ---
 
-#### 프론트와 백엔드 간의 상태 관리 전략 {#frontend-backend-state-strategy}
+### 프론트와 백엔드 간의 상태 관리 전략 {#frontend-backend-state-strategy}
 
 한 데이터 리스트는 프론트의 status에서도, 백의 DB에서도 관리된다.
 
@@ -851,7 +849,7 @@ src/
 
 - 백 단의 Insert가 성공해야만 프론트 단에서 추가한 데이터를 보여줄 수 있으므로, 딜레이가 생긴다.
 
-##### 그럼 어떻게 하냐
+#### 그럼 어떻게 하냐
 
 우선, 프론트에서는 업데이트 이전 데이터를 보관해둔 채로 데이터를 업데이트하고, 백에 Insert 요청을 보낸 후 success면 그대로 두고, error발생 시 -> 이전 데이터로 덮어쓰면 된다.
 
@@ -859,15 +857,15 @@ src/
 
 ---
 
-#### 훅 정리 {#react-hooks}
+### 훅 정리 {#react-hooks}
 
 훅은 함수 컴포넌트 안의 상태나 라이프 사이클을 다루기 위한 기능이다. 다루는 대상이나 기능에 따라 여러 종류가 있다. 훅의 도입에 따라 클래스 컴포넌트와 동등한 기능을 가진 함수 컴포넌트를 기술할 수 있게 됐다. 컴포넌트 안의 상태와 로직을 훅으로 추출한다. 이에 따라 컴포넌트 코드를 깔끔하게 유지할 수 있어 코드 재사용성을 높일 수 있다.
 
-###### 상태 훅
+##### 상태 훅
 
 ---
 
-###### `useState`
+##### `useState`
 
 하나의 새로운 상태를 작성한다. 업데이트 함수를 호출하면 상태가 바뀌고, 훅이 있는 컴포넌트는 다시 그려진다.
 
@@ -883,7 +881,7 @@ const [상태, 업데이트_함수] = useState(초기 상태)
 업데이트_함수((현재_상태) => 현재_상태 + 1)
 ```
 
-###### `useReducer`
+##### `useReducer`
 
 복잡한 상태 전이를 간단하게 기술할 수 있다. useState보다 복잡한 용도에 적합하다.<br>useState에서는 업데이트 함수에 다음 상태를 직접 전달했지만, useReducer에서는 업데이트 함수(dispatch)에 action이라 불리는 데이터를 전달한다.
 
@@ -894,7 +892,7 @@ reducer(현재_상태, action) {
 const [현재_상태, dispatch] = useReducer(reducer, reducer_초기_상태)
 ```
 
-###### 간단한 예제
+##### 간단한 예제
 
 ```js
 type Action = 'PLUS' | 'MINUS'
@@ -922,11 +920,11 @@ const Counter = (props:CounterProps) => {
 }
 ```
 
-###### 메모이제이션 훅
+##### 메모이제이션 훅
 
 ---
 
-###### `useMemo`
+##### `useMemo`
 
 리액트의 컴포넌트는 다음 시점에 다시 그려지는데,
 
@@ -938,7 +936,7 @@ const Counter = (props:CounterProps) => {
 
 메모이제이션 컴포넌트는 함수 컴포넌트를 memo 함수로 감싸서 작성한다.
 
-###### 예제
+##### 예제
 
 ```js
 type switcherProps = {
@@ -964,7 +962,7 @@ const Parent = () => {
 
 단, 위와 같은 코드에서 Switcher에 특정 목적을 위해 onClick과 같은 콜백이 전달되는 경우, 다시 그리기가 발생된다. 이를 방지하려면 하단의 `useCallback` 훅을 사용하면 된다.
 
-###### `useCallback`
+##### `useCallback`
 
 `useCallback`은 함수를 메모이제이션 하기 위한 훅이다.<br>useCallback의 첫 번째 인수는 함수이고, 두 번째 인수는 의존 배열이다. 함수가 화면을 다시 그릴 때, useCallback의 의존 배열의 값을 비교해서 **같으면** 메모이제이션된 함수를 반환하고, **다르면** 현재의 첫 번째 인수의 함수를 메모에 저장한다. 그러므로 의존 배열 안의 값에 다른 것이 있을 때는 새로운 함수를 반환한다.
 
@@ -996,7 +994,7 @@ const Parent = () => {
 }
 ```
 
-###### `useMemo`
+##### `useMemo`
 
 `useMemo`는 값을 메모이제이션한다. 값이 필요할 때만 계산하여 성능을 최적화하는 데 도움을 준다. 예를 들어, 무거운 계산이 필요한 작업을 수행할 때 사용하면 좋다.
 
@@ -1007,15 +1005,15 @@ const Parent = () => {
 const factorial = useMemo(() => factorialCalc(num), [num]);
 ```
 
-###### 부가 작용 훅(그리기와는 직접적인 관계가 없는 처리)
+##### 부가 작용 훅(그리기와는 직접적인 관계가 없는 처리)
 
 ---
 
-###### `useEffect`
+##### `useEffect`
 
 `useEffect()`를 사용하면 props나 state가 업데이트되고, 다시 그리기가 완료된 후 처리가 실행된다. 의존 배열을 지정해서, 특정 데이터가 변화할 때만 처리하도록 설정할 수 있다. 주로 데이터 가져오기, DOM 조작의 용도로 쓰인다.
 
-###### `useLayoutEffect`
+##### `useLayoutEffect`
 
 `useLayoutEffect`는 DOM이 업데이트 된 후, 화면에 실제로 그려지기 전에 실행된다.
 
@@ -1023,11 +1021,11 @@ const factorial = useMemo(() => factorialCalc(num), [num]);
 
 단, `useLayoutEffect`로 실행하는 처리는 동기적으로 실행되어, 무거운 처리 실행 시 화면 그리기가 지연되므로 주의해야한다.
 
-###### Context를 위한 훅
+##### Context를 위한 훅
 
 ---
 
-###### `useContext`
+##### `useContext`
 
 useContext 훅은 리액트에서 컨텍스트(Context)를 쉽게 사용하기 위해 제공되는 훅이다. 컨텍스트는 리액트에서 컴포넌트 트리 전체에 걸쳐 전역적인 데이터를 공유할 수 있는 기능을 의미한다.
 
@@ -1087,11 +1085,11 @@ function App() {
 export default App;
 ```
 
-###### ref 훅
+##### ref 훅
 
 ---
 
-###### `useRef`
+##### `useRef`
 
 `useRef`는 DOM 요소에 직접 접근하거나, 컴포넌트의 인스턴스 변수를 관리할 때 사용한다. 렌더링 사이에 값이 유지되지만, 값이 변경되어도 컴포넌트가 다시 렌더링되지 않는다.
 
@@ -1118,7 +1116,7 @@ function TextInputWithFocusButton() {
 }
 ```
 
-###### `useImperativeHandle`
+##### `useImperativeHandle`
 
 `useImperativeHandle`는 부모 컴포넌트가 자식 컴포넌트의 인스턴스 메서드나 속성에 접근할 수 있도록 한다. `forwardRef`와 함께 사용하여 부모 컴포넌트가 자식 컴포넌트의 특정 메서드를 호출할 수 있게 한다.
 
@@ -1157,15 +1155,15 @@ function ParentComponent() {
 }
 ```
 
-###### 그 외 훅
+##### 그 외 훅
 
 ---
 
-###### 커스텀훅
+##### 커스텀훅
 
 리액트에서 개발자가 자신의 로직을 재사용할 수 있도록 만든 훅이다. 리액트의 내장 훅을 조합하여 새로운 훅을 만들어 여러 컴포넌트에서 동일한 로직을 재사용할 수 있게 해준다.
 
-###### `useDebugValue`
+##### `useDebugValue`
 
 커스텀 훅의 디버깅 정보를 표시할 때 사용된다. React 개발자 도구에서 커스텀 훅의 상태를 더 잘 이해할 수 있도록 한다. 개발자 도구에서만 표시되므로, 실제 애플리케이션의 동작에는 영향을 주지 않는다.
 
@@ -1198,7 +1196,7 @@ function useFriendStatus(friendID) {
 
 ---
 
-#### useRef는 뭐고, 언제 쓸까 {#react-useref}
+### useRef는 뭐고, 언제 쓸까 {#react-useref}
 
 검색창에 검색어를 입력했을 때 자동완성을 띄워주는 다음과 같은 UI를 개발중이었다.
 
@@ -1216,14 +1214,14 @@ function useFriendStatus(friendID) {
 
 하지만 LLM에게 물어봤을 때, useRef를 사용하는 방법으로 안내를 해주었다. 공부를 위해 useRef가 뭔지 부터, 내가 떠올린 방법과 useRef를 사용하는 방법은 어떻게 다른지 탐구해보려고 한다.
 
-##### useRef란
+#### useRef란
 
 - useRef는 react의 훅 중 하나로, DOM 요소에 직접 접근할 수 있게 해준다.
 - 값이 변경되어도 리렌더링을 하지 않는다. <strong>(useState와 다른 점)</strong>
 
-##### 내가 생각한 방법과 어떻게 다른가?
+#### 내가 생각한 방법과 어떻게 다른가?
 
-###### 1. useRef + addEventListener
+##### 1. useRef + addEventListener
 
 ```ts
 const searchContainerRef = useRef(null);
@@ -1256,7 +1254,7 @@ useEffect(() => {
 - 해당 함수 안에서는 ref 요소가 있으면, 클릭한 요소가 ref에 포함되는 요소이면 setIsFocused를 false로 만들어 자동완성 컴포넌트를 disable한다.
 - 그래서 <strong>"특정 영역 바깥을 클릭했을 때"라는 조건 검사가 가능</strong>하다.
 
-###### 2. onFocus, onBlur props 전달
+##### 2. onFocus, onBlur props 전달
 
 ```ts
 <input onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} />
@@ -1264,7 +1262,7 @@ useEffect(() => {
 
 - 해당 Input 요소에 대해서만 focus와 blur로만 판단하기 때문에, <strong>자동완성 영역을 클릭해도 자동완성 리스트가 사라진다.</strong>
 
-##### 추가로 useRef를 활용 가능한 사례
+#### 추가로 useRef를 활용 가능한 사례
 
 1. 버튼 클릭했을 때 input에 포커싱하기
 2. 렌더링에 영향을 받지 않고 값을 저장하기 때문에, 렌더링 시점마다 state는 새로운 값으로 바뀌므로 이전 값을 비교하기 어려울 때 렌더링 이전 값을 저장해둘 수 있음
@@ -1272,9 +1270,9 @@ useEffect(() => {
 
 ---
 
-### Next.js {#nextjs-notes}
+## Next.js 노트 {#nextjs-notes}
 
-#### 렌더링 방식 (12버전 이하 기준) {#nextjs-rendering}
+### 렌더링 방식 (12버전 이하 기준) {#nextjs-rendering}
 
 앞으로 기술할 개념은 버전에 상관없이 적용되지만, 예제의 경우에는 버전에 따른 차이가 있을 수 있다. 13버전 미만의 경우를 기준으로 작성되었고, 13버전 이상부터 사용되는 `fetch`를 활용한 렌더링 예제는 추후 별도의 글로 게시할 예정이다.
 
@@ -1289,7 +1287,7 @@ Next.js에서는 페이지별로 렌더링 방법을 전환할 수 있다. 4가�
 
 ---
 
-##### 정적 사이트 생성(SSG)
+#### 정적 사이트 생성(SSG)
 
 **빌드 시 API 등으로 부터 데이터를 얻어, 페이지를 그려 정적 파일로 생성**하는 방법이다.
 
@@ -1312,7 +1310,7 @@ Next.js에서는 페이지별로 렌더링 방법을 전환할 수 있다. 4가�
 
 빌드 후에 표시 내용이 업데이트되지 않는 페이지나 초기 화면 그리기 이후에 데이터를 표시할 수 있는 페이지에 SSG가 적합하다.
 
-###### 예제 1 (`getStaticProps`)
+##### 예제 1 (`getStaticProps`)
 
 `getStaticProps`함수를 정의하고, export하면 해당 함수는 **빌드 시 실행**된다. `getStaticProps`는 반환값으로 **props를 반환**할 수 있고, **그 값이 페이지 컴포넌트에 전달**되어 그려진다.
 
@@ -1365,7 +1363,7 @@ export default SSG;
 - `npm run build` 를 실행하면 `getStaticProps` 안에 있는 `console.log`가 빌드 도중 실행된다. `npm run start`를 실행해서 페이지를 표시하면 `getStaticProps에서` 반환한 props를 사용해 페이지를 표시하고 있는 것을 알 수 있다.
 - 주의할 점은, `npm run dev`를 사용해서 개발 서버 실행할 때는 최신 코드를 사용해 페이지를 표시하기 때문에, 요청이 있을 때마다 `getStaticProps가` 실행되고, 서버에서 페이지를 생성한다.(SSG에 따라 예상한 결과가 안나올 수 있다.)
 
-###### 예제 2 (`getStaticPaths`)
+##### 예제 2 (`getStaticPaths`)
 
 게시판 글 상세보기 페이지와 같이 표시하는 데이터만 다른 페이지의 경우에는 SSG만으로는 대응이 어렵다. 글 하나 하나마다 페이지를 따로 팔 수는 없으니까. 이 경우에는 **동적 라우팅**을 이용한다. 경로 파라미터를 사용해 여러 페이지를 1개의 파일로 생성할 수 있다.
 
@@ -1473,7 +1471,7 @@ export default Post
 
 ---
 
-##### 클라이언트 사이드 렌더링(CSR)
+#### 클라이언트 사이드 렌더링(CSR)
 
 - 빌드 시에 데이터를 얻지 않고 페이지를 화면에 그려 저장한다. 그리고 브라우저에서 **초기 화면 그리기를 한 뒤, 비동기로 데이터를 얻어서 추가 데이터를 표시**한다.
 - 본래 리액트 애플리케이션 흐름에 가까운 화면 그리기 방법이다. 페이지를 그리기 위해 필요한 데이터는 나중에 얻어서 반영하기 때문에, SEO(Search Engine Optimization)에는 그다지 유효하지 않다.
@@ -1482,7 +1480,7 @@ export default Post
 
 ---
 
-##### 서버 사이드 렌더링(SSR)
+#### 서버 사이드 렌더링(SSR)
 
 SSR에서는 페이지 접근이 발생할 때마다 서버에서 `getServerSideProps`를 호출하고, 그 결과 props를 **서버 측에서 그려서 클라이언트에 전달**한다.
 
@@ -1490,7 +1488,7 @@ SSR에서는 페이지 접근이 발생할 때마다 서버에서 `getServerSide
 - 서버에서 처리를 하다보니, 다른 방법에 비해 지연이 높아질 가능성이 있다.
 - 최신 가격이 표시되는 제품 페이지 등, 항상 최신 데이터를 표시하고자 하는 경우에 적합하다.
 
-###### 예제 (`getServerSideProps`)
+##### 예제 (`getServerSideProps`)
 
 `getServerSideProps`는 페이지를 그리기 전에 호출된다. 빌드 후 실행해보면, 접근할 때마다 표시되는 내용이 변하는 것을 볼 수 있다.
 
@@ -1541,7 +1539,7 @@ export default SSR
 
 ---
 
-##### 점진적 정적 재생성(ISR)
+#### 점진적 정적 재생성(ISR)
 
 ISR은 SSG의 응용이라고 할 수 있다.
 
@@ -1551,7 +1549,7 @@ ISR은 SSG의 응용이라고 할 수 있다.
 - 서버 측에서 처리를 하지 않으므로, SSG와 마찬가지로 지연을 짧게 유지할 수 있다.
 - 어느 정도 최신 데이터를 기반으로 하는 페이지를 초기에 그릴 수 있다.
 
-###### 예제
+##### 예제
 
 SSG에 수명덧붙인 응용이다보니 revalidate를
 
@@ -1607,7 +1605,7 @@ export default ISR
 
 ---
 
-##### 빌드할 때 렌더링 방식을 확인할 수 있다.
+#### 빌드할 때 렌더링 방식을 확인할 수 있다.
 
 `npm run build`로 빌드하면 하단에 렌더링 방식을 볼 수 있는데, Server가 SSR, Static과 SSG가 SSG, ISR은 ISR을 나타낸다. CSR은 모든 페이지타입과 함께 사용할 수 있으며 기본적으로는 이 타입들에 포함돼있으므로 빌드 결과에서는 표시되지 않는다.
 
@@ -1620,9 +1618,9 @@ export default ISR
 
 ---
 
-#### 13버전부터는 getStaticProps, getServerSideProps 대신 fetch() {#nextjs13-fetch}
+### 13버전부터는 getStaticProps, getServerSideProps 대신 fetch() {#nextjs13-fetch}
 
-##### `fetch()`를 사용하도록 변경됐다
+#### `fetch()`를 사용하도록 변경됐다
 
 app폴더 사용 시 기존에 사용하던 렌더링 시 데이터 받아오는 함수들의 사용이 불가하다.
 
@@ -1638,7 +1636,7 @@ export async function fetchData() {
 }
 ```
 
-##### `fetch('https://url', option)`
+#### `fetch('https://url', option)`
 
 **option 예시**
 
@@ -1667,7 +1665,7 @@ export default async function Page() {
 
 ---
 
-#### 버전 12 ↔ 13 차이 {#nextjs-12-vs-13}
+### 버전 12 ↔ 13 차이 {#nextjs-12-vs-13}
 
 글을 수정하려다 실수로 삭제했다..ㅜㅜ 다시 올린다..
 
@@ -1675,7 +1673,7 @@ export default async function Page() {
 
 서칭해보니, `async/await`을 사용한 `fetch()` API를 사용하는 방식으로 변경해야 했다. 이 참에 Next.js 13버전의 차이를 조금 기록해보고자 한다.
 
-##### 주요 변화
+#### 주요 변화
 
 Next.js 13버전에서는 src 디렉토리에서 관리하는 것이 아니라, 애플리케이션 디렉토리 구조로 변경되었다. 그래서 app디렉토리 하단에 페이지들이 위치하게 된다.
 
@@ -1701,11 +1699,11 @@ Next.js13버전의 **주요 변화**는 다음과 같다.
 
 - 책에서는 사용했던 NextPage 타입을 사용할 필요가 없다. 타입스크립트에서 Next.js의 페이지 컴포넌트를 안전하게 정의하기 위해서 사용했지만, 이제는 app 디렉토리 하나에서 다 해결이 되니까 필요가 없어졌다.
 
-##### 새로운 Fetching 방식
+#### 새로운 Fetching 방식
 
 [https://nextjs.org/docs/app/building-your-application/data-fetching](https://nextjs.org/docs/app/building-your-application/data-fetching)
 
-###### 기존 SSG 방식
+##### 기존 SSG 방식
 
 [getStaticProps](https://nextjs.org/docs/api-reference/data-fetching/get-static-props)는 아래와 같은 경우에 사용한다.
 

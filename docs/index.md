@@ -36,15 +36,11 @@ features:
     details: 네트워크, HTTP, 운영체제, 브라우저 동작 원리
     link: /cs
   - icon: { src: /icons/html5.svg, width: 28, height: 28, wrap: true }
-    title: HTML/CSS
+    title: HTML·CSS
     details: 시맨틱 마크업, 접근성, 박스 모델, 레이아웃
     link: /html-css
   - icon: { src: /icons/algorithm.svg, width: 28, height: 28, wrap: true }
-    title: 알고리즘
-    details: 문제 풀이 패턴, 알고리즘 정리, 코테용 C++, 문제 풀이 기록
-    link: /algorithm
-  - icon: { src: /icons/data-structure.svg, width: 28, height: 28, wrap: true }
-    title: 자료구조
-    details: 배열과 연결 리스트, 스택과 큐
-    link: /data-structure
+    title: 알고리즘·자료구조
+    details: 문제 풀이 패턴, 배열과 연결 리스트, 스택과 큐
+    link: /algorithm-data-structure
 ---

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ab39a"/>
+      <stop offset="1" stop-color="#3c8772"/>
+    </linearGradient>
+  </defs>
+  <!-- 뒤 장: 살짝 기울인 공책 -->
+  <rect x="58" y="34" width="136" height="172" rx="22" fill="#2f6b5a" transform="rotate(8 126 120)"/>
+  <!-- 앞 장 -->
+  <rect x="46" y="30" width="136" height="172" rx="22" fill="url(#front)"/>
+  <!-- </> 코드 기호 -->
+  <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 82l-22 22 22 22M138 82l22 22-22 22"/>
+    <path d="M124 74l-20 60" opacity=".85"/>
+  </g>
+  <!-- 노트 줄 -->
+  <g stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7">
+    <path d="M70 160h88M70 180h56"/>
+  </g>
+</svg>

@@ -8,7 +8,7 @@
 
 ### 마크업
 
-#### 시맨틱 마크업을쓰는 이유는 무엇인가요? {#semantic}
+#### 시맨틱 마크업을쓰는 이유는 무엇인가요? {#semantic .q}
 
 `<header>`, `<nav>`, `<main>`, `<article>`, `<button>`처럼 의미가 있는 태그를 쓰면
 
@@ -21,7 +21,7 @@
 
 ### box-sizing
 
-#### `box-sizing: border-box`는 무엇을 바꾸나요? {#border-box}
+#### `box-sizing: border-box`는 무엇을 바꾸나요? {#border-box .q}
 
 기본값 `content-box`에서는 `width`가 콘텐츠 영역만의 너비라, padding과 border가 더해져 실제 크기가 커집니다.
 `border-box`에서는 `width`에 padding과 border가 **포함**되어, 지정한 크기 그대로 보입니다.

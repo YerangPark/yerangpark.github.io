@@ -6,12 +6,12 @@ hero:
   text: 배운 것을 내 말로 정리해요
   tagline: JavaScript · React · CS부터 알고리즘까지
   image:
-    src: /logo.svg
+    src: /hero.svg
     alt: Rang Dev 로고
   actions:
     - theme: brand
-      text: 주제별로 보기
-      link: /javascript
+      text: 면접 질문 보기
+      link: /questions
     - theme: alt
       text: 블로그 보기
       link: /blog
@@ -21,8 +21,6 @@ sections:
   handbook:
     title: 주제별로 보기
     details: 주제마다 면접 질문과 공부 노트를 나눠 두었어요.
-    link: /questions
-    linkText: 면접 질문만 모아 보기 →
 
 features:
   - icon: { src: /icons/javascript.svg, width: 28, height: 28, wrap: true }

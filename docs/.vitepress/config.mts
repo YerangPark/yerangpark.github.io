@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { tabSidebar, tabSidebarReload } from './sidebar'
+import { headingClasses } from './headings'
 
 // ─────────────────────────────────────────────────────────────
 // 사이트 기본 정보: 여기만 바꿔도 사이트 이름/링크가 전부 바뀝니다.
@@ -25,12 +26,23 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    // 한글 글꼴: Pretendard (화면에 쓰인 글자만 나눠 받는 dynamic subset 이라 가볍습니다)
+    ['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
+      },
+    ],
     ['meta', { name: 'theme-color', content: '#3c8772' }],
     ['meta', { property: 'og:title', content: SITE_TITLE }],
     ['meta', { property: 'og:description', content: SITE_DESCRIPTION }],
   ],
 
   markdown: {
+    // 페이지 위 목차 제목(## 목차)에 모양용 class 붙이기 (headings.ts)
+    config: (md) => headingClasses(md),
     // 페이지 맨 위 [[toc]] 목차: ###(주제·노트)와 ####(질문·단락)를 보여 줍니다.
     toc: { level: [3, 4] },
     lineNumbers: true, // 코드 블록 줄 번호
@@ -54,8 +66,14 @@ export default defineConfig({
       { text: 'React', link: '/react', activeMatch: '^/react' },
       { text: 'HTML/CSS', link: '/html-css', activeMatch: '^/html-css' },
       { text: 'CS', link: '/cs', activeMatch: '^/cs' },
-      { text: '알고리즘', link: '/algorithm', activeMatch: '^/algorithm' },
-      { text: '자료구조', link: '/data-structure', activeMatch: '^/data-structure' },
+      {
+        text: '알고리즘·자료구조',
+        activeMatch: '^/(algorithm|data-structure)',
+        items: [
+          { text: '알고리즘', link: '/algorithm', activeMatch: '^/algorithm' },
+          { text: '자료구조', link: '/data-structure', activeMatch: '^/data-structure' },
+        ],
+      },
       // 맨 오른쪽: 더 이상 쓰지 않는(deprecated) 내용 보관
       { text: '🗑️', link: '/trash', activeMatch: '^/trash' },
     ],
@@ -109,8 +127,6 @@ export default defineConfig({
       linkText: '홈으로',
     },
 
-    footer: {
-      copyright: `© ${new Date().getFullYear()} ${SITE_TITLE}`,
-    },
+    // 푸터는 theme/components/SiteFooter.vue 에서 직접 그립니다 (모든 페이지 맨 아래)
   },
 })

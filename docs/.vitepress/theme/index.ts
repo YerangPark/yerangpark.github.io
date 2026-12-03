@@ -1,7 +1,9 @@
 import { defineComponent, h } from 'vue'
-import DefaultTheme from 'vitepress/theme'
+// 기본 영문 글꼴(Inter)은 빼고 Pretendard 를 씁니다 (config.mts head, custom.css)
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import { useData, type Theme } from 'vitepress'
 import HomeSection from './components/HomeSection.vue'
+import SiteFooter from './components/SiteFooter.vue'
 import './custom.css'
 
 interface SectionText {
@@ -20,12 +22,21 @@ const HomeHandbookHead = defineComponent(() => {
   }
 })
 
+// 홈에서만 layout-bottom 에 푸터를 그립니다 (글 페이지는 doc-after 에서)
+const HomeFooter = defineComponent(() => {
+  const { frontmatter } = useData()
+  return () => (frontmatter.value.layout === 'home' ? h(SiteFooter) : null)
+})
+
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
       // 홈 화면: 카드 위 구역 제목
       'home-features-before': () => h(HomeHandbookHead),
+      // 푸터: 홈은 화면 맨 아래, 글 페이지는 본문(이전/다음 글) 아래
+      'layout-bottom': () => h(HomeFooter),
+      'doc-after': () => h(SiteFooter),
     })
   },
 } satisfies Theme

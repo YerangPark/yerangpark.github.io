@@ -15,7 +15,7 @@
 
 ### 렌더링 {#rendering}
 
-#### 컴포넌트는 언제 리렌더링되나요? {#when-rerender}
+#### 컴포넌트는 언제 리렌더링되나요? {#when-rerender .q}
 
 - 자신의 **state가 바뀔 때** (`Object.is`로 비교해 값이 같으면 건너뜁니다)
 - **부모가 리렌더링될 때** (props가 바뀌지 않아도 기본적으로 함께 렌더링됩니다)
@@ -23,7 +23,7 @@
 
 `ref` 값을 바꾸거나 state 객체를 직접 수정하는 것만으로는 리렌더링되지 않습니다.
 
-#### 가상 DOM과 재조정(Reconciliation)을 설명해 주세요. {#reconciliation}
+#### 가상 DOM과 재조정(Reconciliation)을 설명해 주세요. {#reconciliation .q}
 
 React는 렌더링 결과를 가벼운 객체 트리로 만들고, 이전 트리와 비교해 **바뀐 부분만** 실제 DOM에 반영합니다. 이 비교 과정을 재조정이라고 합니다.
 

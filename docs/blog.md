@@ -10,8 +10,6 @@ title: Blog
 
 ### PC의 git 저장소를 GitHub에 연결하기 {#git-connect-local-repo-to-github}
 
-<!-- <p class="section-date">2023-11-03</p> -->
-
 만약, git의 기본 브랜치가 master인 경우 github상은 main일 때 푸쉬해도 번거로운 과정을 거쳐야 할 때가 있다.<br>그러므로 git log를 통해 현재 브랜치가 master이면 main으로 브랜치 명을 변경하도록 아래 과정을 추가로 해준다.
 
 ```bash
@@ -29,8 +27,6 @@ git push origin --delete master
 ---
 
 ### GitHub Actions 워크플로우 파일 작성법 (코드 분해해서 보기) {#github-actions-workflow}
-
-<!-- <p class="section-date">2024-08-27</p> -->
 
 #### 1. 태그
 
@@ -180,8 +176,6 @@ jobs:
 
 ### 백준허브: 커밋되는 디렉토리·파일명 바꾸기 {#baekjoonhub-custom-path}
 
-<!-- <p class="section-date">2025-03-20</p> -->
-
 코테 준비할 때 유용하기로 유명한 백준허브...
 
 백준허브를 내가 기존에 사용하던 Repository에 연결하려니까 **폴더 명이 달라 백준 폴더가 2개**가 되는 것이 아닌가!!!
@@ -259,8 +253,6 @@ const treeSHA = await git.createTree(refSHA, [source/*, readme*/]);
 
 #### 첫 글 {#first-post}
 
-<!-- <p class="section-date">2023-09-15</p> -->
-
 ###### This is my first post.
 
 [이 포스팅](https://jjikin.com/posts/Jekyll-Chirpy-%ED%85%8C%EB%A7%88%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-Github-%EB%B8%94%EB%A1%9C%EA%B7%B8-%EB%A7%8C%EB%93%A4%EA%B8%B0(2023-6%EC%9B%94-%EA%B8%B0%EC%A4%80)/) 게시자분께 참 많은 도움을 받았다.
@@ -274,8 +266,6 @@ yml 파일이 뭔지, github 상에서 배포가 어떻게 이루어지는지
 ---
 
 #### Jekyll로 블로그를 만들긴 했는데, Jekyll이 뭐야? {#what-is-jekyll}
-
-<!-- <p class="section-date">2023-09-19</p> -->
 
 최근에 깃허브 블로그를 무작정 🤛**구글링 파워**🤜로 만들었고, 가장 쉽게 접할 수 있었던 Jekyll이란 테마를 이용했다. 이걸 한 선배에게 얘기하게 되었고, **"jekyll로 만들었어? gatsby로 같이 만들어볼래?"** 라는 제안을 받게 되었다.
 
@@ -351,19 +341,14 @@ gatsby는 뭐고.. 내가 여태 빌드하면서 사용했던 명령어(ruby).. 
 </details>
 -->
 
----
-
 #### Gatsby란 뭘까? (작성 중) {#what-is-gatsby}
 
-<!-- <p class="section-date">2023-09-20</p> -->
-
-##### Gatsby란?
 Gatsby도 앞선 포스팅에서 설명한 Jekyll과 같이 정적 웹 사이트 및 애플리케이션 빌드를 위한 프레임워크 중 하나다.
 
 다른 점은 Jekyll은 Ruby 언어를 사용하였지만, Gatsby는 React를 사용하였다.
 React를 이용하였기에 컴포넌트의 재사용성을 활용할 수 있다는 장점이 있다.
 
-###### 특징
+##### 특징
 - React 기반
 - 정적 사이트 생성
 - 데이터 소스 플러그인 사용 가능
@@ -371,13 +356,13 @@ React를 이용하였기에 컴포넌트의 재사용성을 활용할 수 있다
 - 등등!
 
 
-###### 여담..
+##### 여담..
 사실 나는 직접 만들어보며.. 부딪히며 깨닫는게 많다.
 
 일단 해보자!!
 [참고 링크](https://devfoxstar.github.io/web/github-pages-gatsby/)
 
-###### node, npm 재설치
+##### node, npm 재설치
 gatsby 설치 시 node버전을 18이상 요구하여 아래 커맨드로 node, npm을 재설치함.
 ```bash
 sudo rm -rf /usr/local/bin/npm /usr/local/share/man/man1/node* /usr/local/lib/dtrace/node.d ~/.npm ~/.node-gyp /opt/local/bin/node /opt/local/include/node /opt/local/lib/node_modules
@@ -395,19 +380,19 @@ node --version
 npm --version
 ```
 
-###### node, npm 재설치 in Mac
+##### node, npm 재설치 in Mac
 ```bash
 brew uninstall --ignore-dependencies node
 brew cleanup
 brew install node
 ```
 
-###### Gatsby 설치
+##### Gatsby 설치
 ```bash
 npm install -g gatsby-cli
 ```
 
-###### Gatsby 프로젝트 생성
+##### Gatsby 프로젝트 생성
 하단 링크에서 원하는 테마를 선택한다.
 
 https://www.gatsbyjs.com/starters/
@@ -421,7 +406,7 @@ gatsby new {프로젝트명} {테마 경로}
 gatsby new gatsby-starter-datocms-homepage https://github.com/gatsbyjs/gatsby-starter-datocms-homepage
 ```
 
-###### 로컬 서버에서 구동
+##### 로컬 서버에서 구동
 ```bash
 gatsby develop
 ```

@@ -42,8 +42,6 @@ React는 렌더링 결과를 가벼운 객체 트리로 만들고, 이전 트리
 
 #### 프로젝트 만들기 {#react-create-project}
 
-<!-- <p class="section-date">2023-11-03</p> -->
-
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/dvQMbg7n6mY?si=4oIZayRPwTXWtFCS)
 
 ##### 📌 프로젝트 시작하기
@@ -101,8 +99,6 @@ control + C 를 누르면 서버를 종료할 수 있다.
 ---
 
 #### 컴포넌트와 JSX {#react-component-jsx}
-
-<!-- <p class="section-date">2023-11-03</p> -->
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/6szcPNsEGsw?si=AWrCvv9roHeIgjgi)
 
@@ -178,8 +174,6 @@ export default App;
 ---
 
 #### 컴포넌트 직접 만들어보기 {#react-make-component}
-
-<!-- <p class="section-date">2023-11-03</p> -->
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/dvQMbg7n6mY?si=4oIZayRPwTXWtFCS)
 
@@ -267,8 +261,6 @@ export default function Hello() {
 ---
 
 #### CSS 작성법 {#react-css}
-
-<!-- <p class="section-date">2023-11-03</p> -->
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/-1auqB4hvus?si=0UKxv_IyDT21FG9A)
 
@@ -412,8 +404,6 @@ export default App;
 ---
 
 #### 이벤트 처리 {#react-event-handling}
-
-<!-- <p class="section-date">2023-11-05</p> -->
 
 \* 이 강의 내용은 코딩앙마 리액트 강의를 보고 정리한 내용입니다.[(link)](https://youtu.be/MzVq1vddlSI?si=5qNjc64AbTTj64JJ)
 
@@ -560,8 +550,6 @@ export default function Hello() {
 
 #### state, useState (이벤트로 DOM 값 수정하는 법) {#react-state-usestate}
 
-<!-- <p class="section-date">2023-11-05</p> -->
-
 state는 컴포넌트가 가지고 있는 속성값이다. 이 속성값이 변하면 React는 자동으로 UI를 다시 그려준다.
 
 그래서 사용자 입장에서 다시 그려줄 필요가 없어 편리하다는 장점이 있다.
@@ -649,8 +637,6 @@ const [name, setName] = useState(); 에서 **name은 state**이고, **setName �
 
 #### props (컴포넌트에 프로퍼티로 인자 전달하기) {#react-props}
 
-<!-- <p class="section-date">2023-11-12</p> -->
-
 ##### 코드 작성
 
 **App.js**
@@ -710,8 +696,6 @@ props로 전달받은 age를 Hello 컴포넌트에서 state로 이용할 수 있
 
 #### 함수 직접 호출과 래핑 함수의 차이 {#react-function-call-vs-wrapper}
 
-<!-- <p class="section-date">2024-07-24</p> -->
-
 Save버튼이 클릭되었을 때 onSave(id, value)가 호출되도록 하였지만, 함수를 직접 호출하여서 문제가 발생했다.
 
 아래는 문제의 코드.
@@ -746,8 +730,6 @@ Save버튼이 클릭되었을 때 onSave(id, value)가 호출되도록 하였지
 ---
 
 #### 빌드 결과물 저장 경로 변경 {#react-build-output-path}
-
-<!-- <p class="section-date">2024-07-25</p> -->
 
 리엑트 프로젝트에서 빌드를 하면 frontend/build 경로에 결과물이 저장된다.
 
@@ -785,8 +767,6 @@ monorepo/
 ---
 
 #### 파일 분리하기 (파일 관리 전략) {#react-file-structure}
-
-<!-- <p class="section-date">2024-07-25</p> -->
 
 리액트를 학습하고 처음으로 진행한 토이 프로젝트에서 App.js 파일이 굉장히 무거워졌다.(생각없이 짜서..)
 
@@ -865,8 +845,6 @@ src/
 
 #### 프론트와 백엔드 간의 상태 관리 전략 {#frontend-backend-state-strategy}
 
-<!-- <p class="section-date">2024-07-25</p> -->
-
 한 데이터 리스트는 프론트의 status에서도, 백의 DB에서도 관리된다.
 
 만약 데이터가 새로 추가되는 경우에는 <strong>프론트의 status update가 먼저일까, 백의 DB Insert가 먼저일까?</strong>
@@ -888,8 +866,6 @@ src/
 ---
 
 #### 훅 정리 {#react-hooks}
-
-<!-- <p class="section-date">2024-08-01</p> -->
 
 훅은 함수 컴포넌트 안의 상태나 라이프 사이클을 다루기 위한 기능이다. 다루는 대상이나 기능에 따라 여러 종류가 있다. 훅의 도입에 따라 클래스 컴포넌트와 동등한 기능을 가진 함수 컴포넌트를 기술할 수 있게 됐다. 컴포넌트 안의 상태와 로직을 훅으로 추출한다. 이에 따라 컴포넌트 코드를 깔끔하게 유지할 수 있어 코드 재사용성을 높일 수 있다.
 
@@ -1230,8 +1206,6 @@ function useFriendStatus(friendID) {
 
 #### useRef는 뭐고, 언제 쓸까 {#react-useref}
 
-<!-- <p class="section-date">2025-04-16</p> -->
-
 검색창에 검색어를 입력했을 때 자동완성을 띄워주는 다음과 같은 UI를 개발중이었다.
 
 ![](/assets/img/tistory/2025-04-16-react-useref/img.png)
@@ -1309,8 +1283,6 @@ useEffect(() => {
 <p class="note-desc">Next.js 책을 따라가며 정리한 렌더링 방식과 12·13 버전 차이.</p>
 
 #### 렌더링 방식 (12버전 이하 기준) {#nextjs-rendering}
-
-<!-- <p class="section-date">2024-08-06</p> -->
 
 앞으로 기술할 개념은 버전에 상관없이 적용되지만, 예제의 경우에는 버전에 따른 차이가 있을 수 있다. 13버전 미만의 경우를 기준으로 작성되었고, 13버전 이상부터 사용되는 `fetch`를 활용한 렌더링 예제는 추후 별도의 글로 게시할 예정이다.
 
@@ -1658,8 +1630,6 @@ export default ISR
 
 #### 13버전부터는 getStaticProps, getServerSideProps 대신 fetch() {#nextjs13-fetch}
 
-<!-- <p class="section-date">2024-08-06</p> -->
-
 ##### `fetch()`를 사용하도록 변경됐다
 
 app폴더 사용 시 기존에 사용하던 렌더링 시 데이터 받아오는 함수들의 사용이 불가하다.
@@ -1706,8 +1676,6 @@ export default async function Page() {
 ---
 
 #### 버전 12 ↔ 13 차이 {#nextjs-12-vs-13}
-
-<!-- <p class="section-date">2025-03-18</p> -->
 
 글을 수정하려다 실수로 삭제했다..ㅜㅜ 다시 올린다..
 

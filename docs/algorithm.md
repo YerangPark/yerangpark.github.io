@@ -27,8 +27,6 @@
 
 #### 정렬 알고리즘 (선택, 버블, 삽입, 퀵 정렬) {#cpp-sorting-algorithms}
 
-<!-- <p class="section-date">2020-11-17</p> -->
-
 ##### 1. 선택 정렬 ( O(n^2) )
 
 : 배열을 차례대로 탐색하며 탐색하는 항 우측의 항 중 최솟값을 찾아서 위치 변경.
@@ -148,8 +146,6 @@ void quickSort(int *data, int start, int end){
 
 #### 최대공약수와 최소공배수 구하기 {#gcd-lcm}
 
-<!-- <p class="section-date">2025-02-26</p> -->
-
 ##### 최대 공약수
 
 **유클리드 호제법**
@@ -192,8 +188,6 @@ function lcm(a, b) {
 
 #### 구간 합 시간 초과 해결하기 (JavaScript) {#js-prefix-sum-timeout}
 
-<!-- <p class="section-date">2025-02-26</p> -->
-
 BOJ 11659 : 배열이 주어지고, 여러 번의 구간합을 구하는 문제.
 
 구간합을 매번 직접 계산하면 `O(n*m)`시간 복잡도가 발생한다.
@@ -232,8 +226,6 @@ console.log(result.join('\n'));  // 한번에 출력 (출력 시간 최적화)
 ---
 
 #### 다익스트라와 플로이드 와샬 {#dijkstra-floyd-warshall}
-
-<!-- <p class="section-date">2025-06-18</p> -->
 
 ##### 차이
 
@@ -373,8 +365,6 @@ int main() {
 
 #### string, 소수 찾기, 에라토스테네스의 체 {#cpp-string-prime-sieve}
 
-<!-- <p class="section-date">2024-07-20</p> -->
-
 <strong>1. n의 약수를 구할 때 n까지의 전체 순회가 아니라, 상한값을 &lt;math.h>의 sqrt(n)까지로 사용해서 돌리면 된다.</strong>
 
 <strong>2. DP를 사용하는 경우는 다음과 같다.</strong>
@@ -451,8 +441,6 @@ str.insert(index, ".");
 
 #### char/string 관련 함수 정리 {#cpp-char-string-functions}
 
-<!-- <p class="section-date">2024-07-24</p> -->
-
 ##### char
 
 - `isalpha(ch)` : ch가 알파벳 캐릭터인지 판단
@@ -483,8 +471,6 @@ str.insert(index, ".");
 ---
 
 #### string 순회 반복문 {#cpp-string-iteration}
-
-<!-- <p class="section-date">2024-07-26</p> -->
 
 string 조작할 때 일반적인 for문으로 전체 순회를 했었다.
 
@@ -530,8 +516,6 @@ int main() {
 ---
 
 #### map 정렬 {#cpp-map-sort}
-
-<!-- <p class="section-date">2024-08-08</p> -->
 
 Map을 이용하기 위한 기본적인 문법은 아래와 같다.
 
@@ -579,8 +563,6 @@ for (auto v : vec) {
 ---
 
 #### 코테에서 자주 쓰는 문법 정리 {#cpp-coding-test-syntax}
-
-<!-- <p class="section-date">2025-03-26</p> -->
 
 웹개발로 지원하다보면.. JavaScript 언어로 강제하는데가 있는가 하면 어디는 Python/C++/Java 인 곳도 있고..결국 다 할 줄 알아야된다.. ㅜㅜ 또륵
 
@@ -853,8 +835,6 @@ while (std::getline(ss, token, ',')) {
 
 #### 프로그래머스 소수찾기 {#programmers-find-prime}
 
-<!-- <p class="section-date">2025-03-26</p> -->
-
 ##### 풀이 (비효율적 주의)
 
 ```cpp
@@ -978,8 +958,6 @@ int solution(string numbers) {
 ---
 
 #### 프로그래머스 퍼즐 조각 채우기 {#programmers-puzzle}
-
-<!-- <p class="section-date">2025-03-27</p> -->
 
 어떻게 풀까 막연히 생각해보면,
 
@@ -1217,8 +1195,6 @@ int solution(vector<vector<int>> game_board, vector<vector<int>> table) {
 
 #### 백준 14503: 로봇 청소기 {#boj-14503}
 
-<!-- <p class="section-date">2025-03-28</p> -->
-
 ##### 겪은 문제 (멍청)
 
 ```cpp
@@ -1356,8 +1332,6 @@ int main() {
 
 #### 백준 17143: 낚시왕 {#boj-17143}
 
-<!-- <p class="section-date">2025-04-01</p> -->
-
 상어를 크기순으로 소팅하고 시작해서, 해당 칸에 이미 상어가 있으면 나중에 온 상어는 추가하지 않도록 했다.
 
 ##### 🤔 겪은 문제
@@ -1473,8 +1447,6 @@ int main() {
 ---
 
 #### 백준 14891: 톱니 바퀴 {#boj-14891}
-
-<!-- <p class="section-date">2025-04-01</p> -->
 
 - 왼쪽(9시 방향)과 오른쪽(3시 방향)의 인덱스를 기억해서
 - 시계 방향 회전 시 인덱스가 하나씩 줄어들고
@@ -1593,8 +1565,6 @@ int main() {
 ---
 
 #### 백준 16236: 아기 상어 {#boj-16236}
-
-<!-- <p class="section-date">2025-04-01</p> -->
 
 우리 조카가 보는 아기상어는 귀여운데.. 문제 속 아기 상어는 그렇게 귀엽진 않다.. 약육강식 야생의 상어다.
 
@@ -1722,8 +1692,6 @@ int main() {
 ---
 
 #### 백준 16235: 나무 재테크 {#boj-16235}
-
-<!-- <p class="section-date">2025-04-01</p> -->
 
 문제 안에 봄, 여름, 가을 겨울이 있는 마치 폭싹 속았수다 같은 문제였다..
 
@@ -1855,8 +1823,6 @@ int main() {
 
 #### 백준 14502: 연구소 {#boj-14502}
 
-<!-- <p class="section-date">2025-04-02</p> -->
-
 이전에 낚시왕 문제에서 **1억이면 1~2초정도 걸린다**는 걸 배웠다.
 
 그래서 최악을 생각해보니 1억 미만이길래 아 그럼 완전탐색으로 풀어도 되겠구나 싶어서 무려 6중 for 문을 만들었다 ㅋㅋ
@@ -1974,8 +1940,6 @@ int main() {
 ---
 
 #### 백준 14890: 경사로 {#boj-14890}
-
-<!-- <p class="section-date">2025-04-02</p> -->
 
 ![](/assets/img/tistory/2025-04-02-boj-14890/img.jpg)
 
@@ -2163,8 +2127,6 @@ int main() {
 
 #### 백준 15684: 사다리 조작 {#boj-15684}
 
-<!-- <p class="section-date">2025-04-02</p> -->
-
 ![흐으음...](/assets/img/tistory/2025-04-02-boj-15684/img.jpg)
 <p class="img-caption">흐으음...</p>
 
@@ -2252,8 +2214,6 @@ int main() {
 
 #### 백준 15685: 드래곤 커브 {#boj-15685}
 
-<!-- <p class="section-date">2025-04-03</p> -->
-
 ![from GPT (문제와 연관은 없음)](/assets/img/tistory/2025-04-03-boj-15685/img.png)
 <p class="img-caption">from GPT (문제와 연관은 없음)</p>
 
@@ -2338,8 +2298,6 @@ int main() {
 
 #### 백준 1149: RGB거리 {#boj-1149}
 
-<!-- <p class="section-date">2025-04-03</p> -->
-
 ![](/assets/img/tistory/2025-04-03-boj-1149/img.png)
 
 ##### 🤔 겪은 문제
@@ -2422,8 +2380,6 @@ int main() {
 
 #### 백준 1916: 최소비용 구하기 {#boj-1916}
 
-<!-- <p class="section-date">2025-04-11</p> -->
-
 ##### 💡 다익스트라 해결 포인트
 
 - 그래프 자체를 `vector<pair<int, int>> buses[N];` 으로 선언해서 a->b로 이어지는 간선을 <strong>`buses[a].push_back({b, 비용});`</strong> 이렇게 표현한다.
@@ -2493,8 +2449,6 @@ int main() {
 
 #### 백준 2096: 내려가기 {#boj-2096}
 
-<!-- <p class="section-date">2025-04-11</p> -->
-
 ##### 🤔 겪은 문제
 
 - 최댓값과 최솟값 계산 결과를 담기 위한 배열을 [100000][3] 사이즈로 만들었다.
@@ -2563,8 +2517,6 @@ int main() {
 
 #### 백준 9251: LCS {#boj-9251}
 
-<!-- <p class="section-date">2025-04-15</p> -->
-
 ![](/assets/img/tistory/2025-04-15-boj-9251/img.png)
 
 ##### 🤔 겪은 문제
@@ -2619,8 +2571,6 @@ int main() {
 ---
 
 #### 백준 12865: 평범한 배낭 {#boj-12865}
-
-<!-- <p class="section-date">2025-04-15</p> -->
 
 ![](/assets/img/tistory/2025-04-15-boj-12865/img.png)
 
@@ -2677,8 +2627,6 @@ int main() {
 ---
 
 #### 백준 17070: 파이프 옮기기 1 {#boj-17070}
-
-<!-- <p class="section-date">2025-04-16</p> -->
 
 ##### 🤔 겪은 문제
 
@@ -2804,8 +2752,6 @@ int main() {
 
 #### 백준 1753: 최단경로 (priority_queue 선언법) {#boj-1753}
 
-<!-- <p class="section-date">2025-04-23</p> -->
-
 ##### 🤔 겪은 문제
 
 - 다익스트라로 풀었는데 시간 초과가 발생했다.
@@ -2901,8 +2847,6 @@ int main() {
 
 #### 백준 5639: 이진 검색 트리 {#boj-5639}
 
-<!-- <p class="section-date">2025-04-30</p> -->
-
 풀이 방법을 생각해내지 못해서 결국 검색해서 풀었다.
 
 참고로, 입력 종료를 위해 EOF를 입력하려면 맥(리눅스)기준으로 **Cmd + D**를 입력하면 된다.
@@ -2964,8 +2908,6 @@ int main() {
 
 #### 백준 9935: 문자열 폭발 {#boj-9935}
 
-<!-- <p class="section-date">2025-05-13</p> -->
-
 ##### 🤔 겪은 문제
 
 - 시간 초과
@@ -3010,8 +2952,6 @@ int main() {
 ---
 
 #### 백준 10830: 행렬 제곱 {#boj-10830}
-
-<!-- <p class="section-date">2025-06-17</p> -->
 
 ##### 🤔 겪은 문제
 
@@ -3141,8 +3081,6 @@ int main() {
 ---
 
 #### 백준 1525: 퍼즐 {#boj-1525}
-
-<!-- <p class="section-date">2025-06-24</p> -->
 
 ##### 🤔 겪은 문제
 

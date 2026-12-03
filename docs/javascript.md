@@ -71,8 +71,6 @@ next() // 2
 
 #### 단축 평가 {#js-short-circuit-evaluation}
 
-<!-- <p class="section-date">2023-02-10</p> -->
-
 ```js
 var str = ''; // Falsy값.
 
@@ -249,8 +247,6 @@ console.log(foo);
 
 #### 구조 분해 할당 {#js-destructuring}
 
-<!-- <p class="section-date">2023-11-05</p> -->
-
 구조 분해 할당은 구조화된 배열과 같은 이터러블 또는 객체를 destructuring하여 1개 이상의 변수에 개별적으로 할당하는 것을 말한다. 배열과 같은 이터러블 또는 객체 리터럴에서 필요한 값만 추출하여 변수에 할당할 때 유용하다.
 
 ##### in ES5
@@ -284,8 +280,6 @@ console.log(one, two, three); // 1 2 3
 ---
 
 #### forEach()에서 break가 안 된다면 some()과 every() {#js-foreach-break-some-every}
-
-<!-- <p class="section-date">2025-03-21</p> -->
 
 PS중 forEach()에서 **break****를 사용할 수 없다는 사실**을 깨달았다.<br>이를 해결하기 위해 <strong>some()과 every()</strong>를 알아봤다
 
@@ -359,8 +353,6 @@ console.log(allEven); // true (모든 숫자가 짝수)
 
 #### 초기화된 배열 만들기 {#js-init-array}
 
-<!-- <p class="section-date">2025-03-21</p> -->
-
 두 가지 방법이 있는데, 주의할 점도 있다 꼭 끝까지 읽어보자.
 
 ##### 1. `Array.from()` 방식
@@ -397,8 +389,6 @@ console.log(arr); // [ { a: 1 }, { a: 1 }, { a: 1 } ]
 ---
 
 #### async/await과 예전 방식 비교 {#async-await}
-
-<!-- <p class="section-date">2025-03-24</p> -->
 
 async와 await은 비동기 코드를 작성하고 처리하는 방식을 간단하고 직관적으로 만들어주는 문법이다. ES8(ES2017)에서 도입되었으며, Promise를 사용한 비동기 처리보다 가독성과 사용성을 크게 개선했다.
 
@@ -525,8 +515,6 @@ fetchData();
 
 #### MIME과 MIME 타입, 뭐가 다를까? {#mime-type}
 
-<!-- <p class="section-date">2025-04-15</p> -->
-
 ![](/assets/img/tistory/2025-04-15-mime-type/img.png)
 
 웹 개발을 하다 보면 `Content-Type: application/json` 같은 헤더를 자주 보게 되는데, 여기서 말하는 **MIME 타입**은 뭘 의미하고, **MIME**와는 어떤 관계일까 궁금해졌다. **MIME와 MIME 타입의 개념 차이와 역할**을 정리할 것이다.
@@ -596,8 +584,6 @@ Content-Type: application/json
 ---
 
 #### 모던 자바스크립트 27장: 배열 요점 정리 {#modern-js-ch27-array}
-
-<!-- <p class="section-date">2025-04-16</p> -->
 
 ##### 배열이란?
 
@@ -953,8 +939,6 @@ console.log(result); // [1, 2, 3, 5, 4];
 
 #### key-value 데이터에 타입 붙이기: 인덱스 시그니처 {#ts-index-signature}
 
-<!-- <p class="section-date">2025-04-03</p> -->
-
 ![](/assets/img/tistory/2025-04-03-ts-index-signature/img.png)
 
 아래와 같은 경우에 인덱스 시그니처를 이용할 수 있다.
@@ -1026,8 +1010,6 @@ const countryCodes: CountryCodes = {
 
 #### enum 열거형 사용하기 {#ts-enum}
 
-<!-- <p class="section-date">2025-04-04</p> -->
-
 이전 회사에서 enum을 굉장히 많이 서서 그런지 enum에 대한 갈구가 있었는데 TS에 enum타입이 있었구나!
 
 ##### 숫자형 enum
@@ -1073,8 +1055,6 @@ const user1 = {
 
 #### any, unknown 타입 {#ts-any-unknown}
 
-<!-- <p class="section-date">2025-04-04</p> -->
-
 ##### any 타입
 
 - 자바스크립트처럼 어떤 타입이든지 변수에 담을 수 있게 하려면 'any' 타입을 사용하면 된다.
@@ -1109,8 +1089,6 @@ if (typeof unknownVar === "number") {
 
 #### 타입 호환성: 업캐스팅과 다운캐스팅 {#ts-upcasting-downcasting}
 
-<!-- <p class="section-date">2025-04-11</p> -->
-
 타입스크립트의 타입은 집합이다.
 
 예를 들어 number 타입의 경우 10, 1.5, -1, Infinity와 같은 숫자를 모두 포함한다.
@@ -1128,8 +1106,6 @@ number literal 타입은 number타입에 포함되는 구조라서 number타입�
 ---
 
 #### 객체 타입의 값을 변경할 때 주의사항: 불변성 {#ts-immutability}
-
-<!-- <p class="section-date">2025-04-16</p> -->
 
 ##### 불변성
 
@@ -1157,8 +1133,6 @@ const updatedPerson = { ...person, age: 28 };
 ---
 
 #### 객체 타입 간 호환성 {#ts-object-compatibility}
-
-<!-- <p class="section-date">2025-04-22</p> -->
 
 ##### 객체에도 슈퍼타입이 있다.
 
@@ -1230,8 +1204,6 @@ let book2: Book = { // 오류 발생
 ---
 
 #### 타입 단언 {#ts-type-assertion}
-
-<!-- <p class="section-date">2025-04-22</p> -->
 
 ##### 타입 단언이 뭘까
 
@@ -1329,8 +1301,6 @@ const len: number = post.author!.length;
 
 #### instanceof와 in 타입 가드 {#ts-type-guard}
 
-<!-- <p class="section-date">2025-04-28</p> -->
-
 ```ts
 type Person = {
   name: string;
@@ -1365,8 +1335,6 @@ instanceof를 이용하면 <strong>내장 클래스 타입을 보장할 수 있�
 ---
 
 #### 서로소 유니온 타입: 묶어서 선언할 때 유의할 점 {#ts-discriminated-union}
-
-<!-- <p class="section-date">2025-04-28</p> -->
 
 아래 예제에서 **1번 방법**을 이용하면, 아래 사항을 알 수 없다.
 
@@ -1429,8 +1397,6 @@ function processResult(task: AsyncTask) {
 ---
 
 #### 함수 타입 {#ts-function-type}
-
-<!-- <p class="section-date">2025-05-27</p> -->
 
 함수 타입은 어떤 "타입의" 매개변수를 받고, 어떤 "타입의" 결과값을 반환하는지 표현한다.<br>반환값 타입은 생략해도 알아서 추론하기 때문에 생략해도 괜찮다.
 

@@ -40,14 +40,6 @@ defineProps<{
     padding: 0 64px;
   }
 }
-.home-section.spaced {
-  margin-top: 64px;
-}
-@media (min-width: 768px) {
-  .home-section.spaced {
-    margin-top: 80px;
-  }
-}
 .container {
   max-width: 1152px;
   margin: 0 auto;

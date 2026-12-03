@@ -23,12 +23,6 @@ sections:
     details: 주제마다 면접 질문(답변 포함)과 공부 노트를 나눠 두었어요.
     link: /questions
     linkText: 면접 질문만 모아 보기 →
-  recent:
-    title: 최근 추가된 글
-    details: 각 탭의 공부 노트와 블로그에 최근 추가한 단락이에요.
-    link: /blog
-    linkText: 블로그 보기 →
-    limit: 5
 
 features:
   - icon: 🟨

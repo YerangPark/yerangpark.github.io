@@ -333,6 +333,6 @@ const treeSHA = await git.createTree(refSHA, [source/*, readme*/]);
 ![확장 프로그램 옵션 설정](assets/blog/jira-auto-expand/extension-options.png)
 
 #### 4. 고정 해제
-보기 싫으니까 숨기고 사용하세요
+보기 싫으니까 숨기고 사용하세요.
 
 ![툴바 고정 해제](assets/blog/jira-auto-expand/unpin.png)

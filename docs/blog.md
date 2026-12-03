@@ -250,3 +250,89 @@ const treeSHA = await git.createTree(refSHA, [source/*, readme*/]);
 이후 사용법은 기존 백준 허브 설정법과 동일하다. 깃허브의 레포지토리에 연동하고, 플랫폼에서 정답을 맞추면 자동으로 push된다.
 
 저작권은 [https://github.com/BaekjoonHub](https://github.com/BaekjoonHub)에 있습니다.
+
+### JIRA 전체 설명 자동 열기
+
+#### 1. 템퍼몽키 크롬 확장 설치
+
+[템퍼몽키 크롬마켓 링크↗](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ko)
+
+#### 2. 새 스크립트 만들기
+템퍼몽키 확장 클릭 후 새 스크립트 만들기 클릭
+
+![템퍼몽키 새 스크립트 만들기](assets/blog/jira-auto-expand/new-script.png)
+
+아래 코드 복사 붙여넣기 후 저장.
+
+```js
+// ==UserScript==
+// @name         Jira: auto-expand full description
+// @version      1.2
+// @description  Expands the description and child work items automatically
+// @match        https://*.atlassian.net/*
+// @run-at       document-idle
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  'use strict'
+
+  // 설명 "전체 설명 표시" 버튼: 언어와 상관없는 testid로 찾음
+  const TESTID_SELECTORS = [
+    '[data-testid="description-field.description-truncation.toggle"][aria-expanded="false"]',
+  ]
+  // 하위 업무 항목 버튼: 뒤에 "5/7개" 같은 숫자가 붙어서 앞부분만 비교
+  const TEXT_PREFIXES = ['하위 업무 항목 자세히 표시', 'Show more child work items']
+
+  const COOLDOWN_MS = 1500
+  const lastClicked = new WeakMap()
+
+  function canClick(el) {
+    if (el.disabled || el.getAttribute('aria-expanded') === 'true') return false
+    const t = lastClicked.get(el)
+    return !t || Date.now() - t > COOLDOWN_MS
+  }
+
+  function press(el, why) {
+    if (!canClick(el)) return
+    lastClicked.set(el, Date.now())
+    console.log('[jira-auto-expand] click:', why)
+    el.click()
+  }
+
+  function scan() {
+    for (const sel of TESTID_SELECTORS) {
+      document.querySelectorAll(sel).forEach(el => press(el, sel))
+    }
+    for (const el of document.querySelectorAll('button, [role="button"]')) {
+      const text = el.textContent.replace(/\s+/g, ' ').trim()
+      if (TEXT_PREFIXES.some(p => text.startsWith(p))) press(el, text)
+    }
+  }
+
+  let timer = null
+  new MutationObserver(() => {
+    clearTimeout(timer)
+    timer = setTimeout(scan, 200) // 화면이 잠잠해진 뒤 한 번만 확인
+  }).observe(document.body, { childList: true, subtree: true })
+
+  // 준비 전에 눌러서 무시된 경우에 대비해 몇 번 더 확인
+  setInterval(scan, 2000)
+  scan()
+  console.log('[jira-auto-expand] loaded')
+})()
+```
+#### 3. 확장프로그램 관리 클릭
+
+![확장 프로그램 관리](assets/blog/jira-auto-expand/manage-extension.png)
+
+템퍼몽키 우클릭 후 확장프로그램 관리 클릭
+
+아래 두 옵션 설정
+
+![확장 프로그램 옵션 설정](assets/blog/jira-auto-expand/extension-options.png)
+
+#### 4. 고정 해제
+보기 싫으니까 숨기고 사용하세요~
+
+![툴바 고정 해제](assets/blog/jira-auto-expand/unpin.png)

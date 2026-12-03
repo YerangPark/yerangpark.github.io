@@ -1,13 +1,16 @@
 import { defineConfig } from 'vitepress'
-import { tabSidebar } from './sidebar'
+import { tabSidebar, tabSidebarReload } from './sidebar'
 
 // ─────────────────────────────────────────────────────────────
 // 사이트 기본 정보: 여기만 바꿔도 사이트 이름/링크가 전부 바뀝니다.
 // ─────────────────────────────────────────────────────────────
-const SITE_TITLE = 'Just do dev!'
+const SITE_TITLE = 'Rang Dev'
 const SITE_DESCRIPTION = '주제별로 정리한 기술 면접 핸드북과, 개발하며 배운 것을 기록하는 블로그'
 const SITE_URL = 'https://yerangpark.github.io'
 const GITHUB_URL = 'https://github.com/yerangpark/yerangpark.github.io'
+
+// 왼쪽 메뉴를 제목으로 자동으로 만드는 탭 페이지 (docs/<이름>.md)
+const TAB_PAGES = ['blog', 'javascript', 'react', 'html-css', 'cs', 'algorithm', 'data-structure', 'trash']
 
 export default defineConfig({
   lang: 'ko-KR',
@@ -17,6 +20,9 @@ export default defineConfig({
   lastUpdated: true,
   sitemap: { hostname: SITE_URL },
 
+  // 개발 서버에서 탭 페이지의 ##·### 제목을 고치면 왼쪽 메뉴도 바로 다시 만듭니다
+  vite: { plugins: [tabSidebarReload(TAB_PAGES)] },
+
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#3c8772' }],
@@ -25,13 +31,15 @@ export default defineConfig({
   ],
 
   markdown: {
+    // 페이지 맨 위 [[toc]] 목차: ###(주제·노트)와 ####(질문·단락)를 보여 줍니다.
+    toc: { level: [3, 4] },
     lineNumbers: true, // 코드 블록 줄 번호
     container: {
       tipLabel: '팁',
       warningLabel: '주의',
       dangerLabel: '위험',
       infoLabel: '정보',
-      detailsLabel: '답변 보기',
+      detailsLabel: '자세히 보기',
     },
   },
 
@@ -48,17 +56,13 @@ export default defineConfig({
       { text: 'CS', link: '/cs', activeMatch: '^/cs' },
       { text: '알고리즘', link: '/algorithm', activeMatch: '^/algorithm' },
       { text: '자료구조', link: '/data-structure', activeMatch: '^/data-structure' },
+      // 맨 오른쪽: 더 이상 쓰지 않는(deprecated) 내용 보관
+      { text: '🗑️', link: '/trash', activeMatch: '^/trash' },
     ],
 
     // 왼쪽 사이드바: 탭마다 그 페이지의 ##(묶음)·###(항목) 제목으로 자동으로 만듭니다 (sidebar.ts)
     sidebar: {
-      '/blog': tabSidebar('blog'),
-      '/javascript': tabSidebar('javascript'),
-      '/react': tabSidebar('react'),
-      '/html-css': tabSidebar('html-css'),
-      '/cs': tabSidebar('cs'),
-      '/algorithm': tabSidebar('algorithm'),
-      '/data-structure': tabSidebar('data-structure'),
+      ...Object.fromEntries(TAB_PAGES.map((t) => [`/${t}`, tabSidebar(t)])),
       '/questions': [
         {
           text: '면접 질문 모음',

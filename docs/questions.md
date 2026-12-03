@@ -22,7 +22,7 @@
 ## HTML/CSS
 
 - [시맨틱 마크업을 쓰는 이유는 무엇인가요?](/html-css#semantic)
-- [`box-sizing: border-box`는 무엇을 바꾸나요?](/html-css#box-sizing)
+- [`box-sizing: border-box`는 무엇을 바꾸나요?](/html-css#border-box)
 
 ## 자료구조
 

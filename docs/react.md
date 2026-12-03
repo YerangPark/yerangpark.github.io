@@ -1,6 +1,8 @@
 # React
 
-<NoteList topic="react" />
+## 목차
+
+[[toc]]
 
 ## 면접 질문 {#questions}
 
@@ -15,30 +17,22 @@
 
 #### 컴포넌트는 언제 리렌더링되나요? {#when-rerender}
 
-::: details 답변 보기
 - 자신의 **state가 바뀔 때** (`Object.is`로 비교해 값이 같으면 건너뜁니다)
 - **부모가 리렌더링될 때** (props가 바뀌지 않아도 기본적으로 함께 렌더링됩니다)
 - 구독 중인 **Context 값이 바뀔 때**
 
 `ref` 값을 바꾸거나 state 객체를 직접 수정하는 것만으로는 리렌더링되지 않습니다.
-:::
 
 #### 가상 DOM과 재조정(Reconciliation)을 설명해 주세요. {#reconciliation}
 
-::: details 답변 보기
 React는 렌더링 결과를 가벼운 객체 트리로 만들고, 이전 트리와 비교해 **바뀐 부분만** 실제 DOM에 반영합니다. 이 비교 과정을 재조정이라고 합니다.
 
 - 엘리먼트 타입이 다르면 하위 트리를 통째로 새로 만듭니다.
 - 리스트는 `key`로 같은 항목인지 판단합니다. 그래서 인덱스를 key로 쓰면 순서가 바뀔 때 상태가 엉킬 수 있습니다.
-:::
-
----
 
 ## 공부 노트 {#notes}
 
-### React 노트 {#react-notes}
-
-<p class="note-desc">React 기초(코딩앙마 강의)부터 프로젝트에서 고민한 구조, 훅, 빌드 설정, 상태 관리 전략까지.</p>
+### React {#react-notes}
 
 #### 프로젝트 만들기 {#react-create-project}
 
@@ -1278,9 +1272,7 @@ useEffect(() => {
 
 ---
 
-### Next.js 노트 {#nextjs-notes}
-
-<p class="note-desc">Next.js 책을 따라가며 정리한 렌더링 방식과 12·13 버전 차이.</p>
+### Next.js {#nextjs-notes}
 
 #### 렌더링 방식 (12버전 이하 기준) {#nextjs-rendering}
 

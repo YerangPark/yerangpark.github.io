@@ -58,9 +58,3 @@
     scroll-behavior: smooth;
   }
 }
-
-/* 노트 제목(###) 아래 한 줄 설명 */
-.vp-doc .note-desc {
-  margin-top: -4px;
-  color: var(--vp-c-text-2);
-}

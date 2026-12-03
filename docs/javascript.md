@@ -1,32 +1,26 @@
 # JavaScript
 
-<NoteList topic="javascript" />
+자바스크립트의 동작 원리를 질문 단위로 정리합니다. 관련된 개념끼리 이어서 읽을 수 있도록 순서를 정했어요.
+
+## 목차
+
+[[toc]]
 
 ## 면접 질문 {#questions}
-
-::: info 앞으로 정리할 질문
-- this와 바인딩
-- 프로토타입과 상속
-- 이벤트 루프와 비동기
-- 모듈 시스템
-:::
 
 ### 실행 컨텍스트와 스코프 {#execution-context-scope}
 
 #### 실행 컨텍스트란 무엇인가요? {#execution-context}
 
-::: details 답변 보기
 코드가 실행되는 데 필요한 정보(변수, 함수 선언, `this`, 바깥 스코프 참조)를 담아 두는 환경입니다.
 전역 코드가 시작될 때 전역 실행 컨텍스트가, 함수가 호출될 때마다 함수 실행 컨텍스트가 만들어져 **콜 스택**에 쌓이고, 실행이 끝나면 빠집니다.
-:::
 
 #### 호이스팅이란 무엇인가요? {#hoisting}
 
-::: details 답변 보기
 코드를 실행하기 전에 선언을 먼저 등록하기 때문에, 선언이 스코프 맨 위로 끌어올려진 것처럼 보이는 현상입니다.
 
 - `var`는 선언과 함께 `undefined`로 초기화되어, 선언 전에 읽으면 `undefined`가 나옵니다.
-- `let`·`const`도 등록은 되지만 초기화 전까지 **TDZ(일시적 사각지대)**에 있어, 선언 전에 읽으면 `ReferenceError`가 납니다.
+- `let`·`const`도 등록은 되지만 초기화 전까지 <strong>TDZ(일시적 사각지대)</strong>에 있어, 선언 전에 읽으면 `ReferenceError`가 납니다.
 - 함수 선언문은 함수 전체가 등록되어 선언 전에도 호출할 수 있습니다.
 
 ```js
@@ -35,11 +29,9 @@ console.log(b) // ReferenceError
 var a = 1
 let b = 2
 ```
-:::
 
 #### 클로저란 무엇이고 어디에 쓰나요? {#closure}
 
-::: details 답변 보기
 함수가 **자신이 선언될 때의 바깥 스코프를 기억**해서, 바깥 함수가 끝난 뒤에도 그 변수에 접근할 수 있는 것을 말합니다.
 
 ```js
@@ -54,20 +46,15 @@ next() // 2
 
 - 외부에서 직접 바꿀 수 없는 **상태 은닉**에 씁니다.
 - React의 훅도 렌더링 시점의 값을 클로저로 기억합니다. 그래서 오래된 값을 잡는 **stale closure** 문제가 생기기도 합니다.
-:::
 
 ::: tip 꼬리 질문
 - 반복문 안에서 `var`로 만든 클로저가 모두 같은 값을 출력하는 이유는?
 - 클로저가 메모리 누수를 일으킬 수 있는 경우는?
 :::
 
----
-
 ## 공부 노트 {#notes}
 
-### JavaScript 노트 {#javascript-notes}
-
-<p class="note-desc">자바스크립트를 쓰면서 새로 알게 된 문법과 동작, 웹 기초.</p>
+### JavaScript {#javascript-notes}
 
 #### 단축 평가 {#js-short-circuit-evaluation}
 
@@ -281,7 +268,7 @@ console.log(one, two, three); // 1 2 3
 
 #### forEach()에서 break가 안 된다면 some()과 every() {#js-foreach-break-some-every}
 
-PS중 forEach()에서 **break****를 사용할 수 없다는 사실**을 깨달았다.<br>이를 해결하기 위해 <strong>some()과 every()</strong>를 알아봤다
+PS중 forEach()에서 **break를 사용할 수 없다는 사실**을 깨달았다.<br>이를 해결하기 위해 <strong>some()과 every()</strong>를 알아봤다
 
 ##### some()과 every()란?
 
@@ -296,7 +283,7 @@ PS중 forEach()에서 **break****를 사용할 수 없다는 사실**을 깨달�
 
 ##### 📌 some() 사용법
 
-some()은 배열 요소 중 **하나라도** **주어진 조건을 만족**하면 즉시 **true****를 반환**하고 순회를 멈춘다.
+some()은 배열 요소 중 **하나라도** **주어진 조건을 만족**하면 즉시 **true를 반환**하고 순회를 멈춘다.
 
 ```js
 const numbers = [1, 3, 7, 10, 12];
@@ -320,7 +307,7 @@ console.log(hasLargeNumber); // true (12가 조건을 만족)
 
 ##### 📌 every() 사용법
 
-every()는 배열 요소가 **모두** **조건을 만족해야 true****를 반환**한다.<br>하나라도 조건을 만족하지 않으면 즉시 false를 반환하고 순회를 멈춘다.
+every()는 배열 요소가 **모두** **조건을 만족해야 true를 반환**한다.<br>하나라도 조건을 만족하지 않으면 즉시 false를 반환하고 순회를 멈춘다.
 
 ```js
 const numbers = [2, 4, 6, 8, 10];
@@ -333,7 +320,7 @@ console.log(allEven); // true (모든 숫자가 짝수)
 
 ###### every()의 특징
 
-- **false****를 만나면 즉시 실행 종료**
+- **false를 만나면 즉시 실행 종료**
 - **빈 배열에서는 무조건** **true** **반환**
 
 ```js
@@ -933,9 +920,7 @@ console.log(result); // [1, 2, 3, 5, 4];
 
 ---
 
-### TypeScript 노트 {#typescript-notes}
-
-<p class="note-desc">타입스크립트를 공부하며 정리한 노트. 기본 타입부터 타입 호환성, 타입 가드, 서로소 유니온까지.</p>
+### TypeScript {#typescript-notes}
 
 #### key-value 데이터에 타입 붙이기: 인덱스 시그니처 {#ts-index-signature}
 
